@@ -95,3 +95,48 @@ jobs:
         # Coverage is enforced on the sqlite matrix; this is a correctness leg, and
         # re-measuring it doubles the slowest job for no signal.
         run: vendor/bin/pest --ci
+
+  # MySQL's REPEATABLE READ keeps a transaction's snapshot from its first read: the order-number
+  # retry and the lock order only prove out on this engine.
+  test-mysql:
+    runs-on: ubuntu-latest
+    name: P8.4 - mysql real-engine
+
+    steps:
+      - name: Start mysql
+        run: >-
+          docker run -d --name mysql --tmpfs /var/lib/mysql
+          -e MYSQL_ROOT_PASSWORD=secret -e MYSQL_DATABASE=testing
+          -p 3306:3306 mysql:8.4
+
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: 8.4
+          extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, mysql, pdo_mysql, bcmath, intl, gd, exif, iconv, fileinfo
+          coverage: none
+
+      - name: Install dependencies
+        run: composer update --prefer-stable --prefer-dist --no-interaction
+
+      - name: Wait for mysql
+        run: |
+          for _ in $(seq 1 120); do
+            docker exec mysql mysql -h 127.0.0.1 -uroot -psecret -e 'select 1' testing >/dev/null 2>&1 && exit 0
+            sleep 1
+          done
+          docker logs mysql
+          exit 1
+
+      - name: Execute tests against mysql
+        env:
+          TESTING_DB_DRIVER: mysql
+          TESTING_DB_HOST: 127.0.0.1
+          TESTING_DB_PORT: 3306
+          TESTING_DB_DATABASE: testing
+          TESTING_DB_USERNAME: root
+          TESTING_DB_PASSWORD: secret
+        run: php -d memory_limit=-1 vendor/bin/pest --ci
