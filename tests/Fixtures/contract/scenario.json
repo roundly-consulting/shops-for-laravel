@@ -552,8 +552,26 @@
                 "currency": "EUR"
             },
             "store_credit_applied": null,
-            "billing_address": "{\"name\":\"Ada Lovelace\",\"street\":\"1 Hauptstra\\u00dfe\",\"city\":\"Berlin\",\"postal_code\":\"10115\",\"country_iso\":\"DE\",\"company\":\"Analytical Engines\",\"phone\":\"+49 30 1234\",\"email\":null}",
-            "shipping_address": "{\"name\":\"Ada Lovelace\",\"street\":\"1 Hauptstra\\u00dfe\",\"city\":\"Berlin\",\"postal_code\":\"10115\",\"country_iso\":\"DE\",\"company\":\"Analytical Engines\",\"phone\":\"+49 30 1234\",\"email\":null}",
+            "billing_address": {
+                "name": "Ada Lovelace",
+                "street": "1 Hauptstraße",
+                "city": "Berlin",
+                "postal_code": "10115",
+                "country_iso": "DE",
+                "company": "Analytical Engines",
+                "phone": "+49 30 1234",
+                "email": null
+            },
+            "shipping_address": {
+                "name": "Ada Lovelace",
+                "street": "1 Hauptstraße",
+                "city": "Berlin",
+                "postal_code": "10115",
+                "country_iso": "DE",
+                "company": "Analytical Engines",
+                "phone": "+49 30 1234",
+                "email": null
+            },
             "note": "Leave at the door",
             "in_progress_at": null,
             "paid_at": null,
@@ -755,8 +773,26 @@
                 "decimal": "10.00",
                 "currency": "EUR"
             },
-            "billing_address": "{\"name\":\"Ada Lovelace\",\"street\":\"1 Hauptstra\\u00dfe\",\"city\":\"Berlin\",\"postal_code\":\"10115\",\"country_iso\":\"DE\",\"company\":\"Analytical Engines\",\"phone\":\"+49 30 1234\",\"email\":null}",
-            "shipping_address": "{\"name\":\"Ada Lovelace\",\"street\":\"1 Hauptstra\\u00dfe\",\"city\":\"Berlin\",\"postal_code\":\"10115\",\"country_iso\":\"DE\",\"company\":\"Analytical Engines\",\"phone\":\"+49 30 1234\",\"email\":null}",
+            "billing_address": {
+                "name": "Ada Lovelace",
+                "street": "1 Hauptstraße",
+                "city": "Berlin",
+                "postal_code": "10115",
+                "country_iso": "DE",
+                "company": "Analytical Engines",
+                "phone": "+49 30 1234",
+                "email": null
+            },
+            "shipping_address": {
+                "name": "Ada Lovelace",
+                "street": "1 Hauptstraße",
+                "city": "Berlin",
+                "postal_code": "10115",
+                "country_iso": "DE",
+                "company": "Analytical Engines",
+                "phone": "+49 30 1234",
+                "email": null
+            },
             "note": "Leave at the door",
             "in_progress_at": "2026-03-15 10:00:00",
             "paid_at": "2026-03-15 10:00:00",
@@ -916,8 +952,26 @@
                 "decimal": "10.00",
                 "currency": "EUR"
             },
-            "billing_address": "{\"name\":\"Ada Lovelace\",\"street\":\"1 Hauptstra\\u00dfe\",\"city\":\"Berlin\",\"postal_code\":\"10115\",\"country_iso\":\"DE\",\"company\":\"Analytical Engines\",\"phone\":\"+49 30 1234\",\"email\":null}",
-            "shipping_address": "{\"name\":\"Ada Lovelace\",\"street\":\"1 Hauptstra\\u00dfe\",\"city\":\"Berlin\",\"postal_code\":\"10115\",\"country_iso\":\"DE\",\"company\":\"Analytical Engines\",\"phone\":\"+49 30 1234\",\"email\":null}",
+            "billing_address": {
+                "name": "Ada Lovelace",
+                "street": "1 Hauptstraße",
+                "city": "Berlin",
+                "postal_code": "10115",
+                "country_iso": "DE",
+                "company": "Analytical Engines",
+                "phone": "+49 30 1234",
+                "email": null
+            },
+            "shipping_address": {
+                "name": "Ada Lovelace",
+                "street": "1 Hauptstraße",
+                "city": "Berlin",
+                "postal_code": "10115",
+                "country_iso": "DE",
+                "company": "Analytical Engines",
+                "phone": "+49 30 1234",
+                "email": null
+            },
             "note": "Leave at the door",
             "in_progress_at": "2026-03-15 10:00:00",
             "paid_at": "2026-03-15 10:00:00",
@@ -1106,8 +1160,26 @@
                 "decimal": "10.00",
                 "currency": "EUR"
             },
-            "billing_address": "{\"name\":\"Ada Lovelace\",\"street\":\"1 Hauptstra\\u00dfe\",\"city\":\"Berlin\",\"postal_code\":\"10115\",\"country_iso\":\"DE\",\"company\":\"Analytical Engines\",\"phone\":\"+49 30 1234\",\"email\":null}",
-            "shipping_address": "{\"name\":\"Ada Lovelace\",\"street\":\"1 Hauptstra\\u00dfe\",\"city\":\"Berlin\",\"postal_code\":\"10115\",\"country_iso\":\"DE\",\"company\":\"Analytical Engines\",\"phone\":\"+49 30 1234\",\"email\":null}",
+            "billing_address": {
+                "name": "Ada Lovelace",
+                "street": "1 Hauptstraße",
+                "city": "Berlin",
+                "postal_code": "10115",
+                "country_iso": "DE",
+                "company": "Analytical Engines",
+                "phone": "+49 30 1234",
+                "email": null
+            },
+            "shipping_address": {
+                "name": "Ada Lovelace",
+                "street": "1 Hauptstraße",
+                "city": "Berlin",
+                "postal_code": "10115",
+                "country_iso": "DE",
+                "company": "Analytical Engines",
+                "phone": "+49 30 1234",
+                "email": null
+            },
             "note": "Leave at the door",
             "in_progress_at": "2026-03-15 10:00:00",
             "paid_at": "2026-03-15 10:00:00",
@@ -1294,8 +1366,26 @@
                 "currency": "EUR"
             },
             "store_credit_applied": null,
-            "billing_address": "{\"name\":\"Grace Hopper\",\"street\":\"7 Rue de la Paix\",\"city\":\"Paris\",\"postal_code\":\"75002\",\"country_iso\":\"FR\",\"company\":null,\"phone\":null,\"email\":\"grace@example.test\"}",
-            "shipping_address": "{\"name\":\"Grace Hopper\",\"street\":\"7 Rue de la Paix\",\"city\":\"Paris\",\"postal_code\":\"75002\",\"country_iso\":\"FR\",\"company\":null,\"phone\":null,\"email\":\"grace@example.test\"}",
+            "billing_address": {
+                "name": "Grace Hopper",
+                "street": "7 Rue de la Paix",
+                "city": "Paris",
+                "postal_code": "75002",
+                "country_iso": "FR",
+                "company": null,
+                "phone": null,
+                "email": "grace@example.test"
+            },
+            "shipping_address": {
+                "name": "Grace Hopper",
+                "street": "7 Rue de la Paix",
+                "city": "Paris",
+                "postal_code": "75002",
+                "country_iso": "FR",
+                "company": null,
+                "phone": null,
+                "email": "grace@example.test"
+            },
             "note": null,
             "in_progress_at": null,
             "paid_at": null,
@@ -1434,8 +1524,26 @@
                 "currency": "EUR"
             },
             "store_credit_applied": null,
-            "billing_address": "{\"name\":\"Grace Hopper\",\"street\":\"7 Rue de la Paix\",\"city\":\"Paris\",\"postal_code\":\"75002\",\"country_iso\":\"FR\",\"company\":null,\"phone\":null,\"email\":\"grace@example.test\"}",
-            "shipping_address": "{\"name\":\"Grace Hopper\",\"street\":\"7 Rue de la Paix\",\"city\":\"Paris\",\"postal_code\":\"75002\",\"country_iso\":\"FR\",\"company\":null,\"phone\":null,\"email\":\"grace@example.test\"}",
+            "billing_address": {
+                "name": "Grace Hopper",
+                "street": "7 Rue de la Paix",
+                "city": "Paris",
+                "postal_code": "75002",
+                "country_iso": "FR",
+                "company": null,
+                "phone": null,
+                "email": "grace@example.test"
+            },
+            "shipping_address": {
+                "name": "Grace Hopper",
+                "street": "7 Rue de la Paix",
+                "city": "Paris",
+                "postal_code": "75002",
+                "country_iso": "FR",
+                "company": null,
+                "phone": null,
+                "email": "grace@example.test"
+            },
             "note": null,
             "in_progress_at": "2026-03-15 12:00:00",
             "paid_at": null,
@@ -1575,7 +1683,16 @@
                 "currency": "EUR"
             },
             "billing_address": null,
-            "shipping_address": "{\"name\":\"Grace Hopper\",\"street\":\"7 Rue de la Paix\",\"city\":\"Paris\",\"postal_code\":\"75002\",\"country_iso\":\"FR\",\"company\":null,\"phone\":null,\"email\":\"grace@example.test\"}",
+            "shipping_address": {
+                "name": "Grace Hopper",
+                "street": "7 Rue de la Paix",
+                "city": "Paris",
+                "postal_code": "75002",
+                "country_iso": "FR",
+                "company": null,
+                "phone": null,
+                "email": "grace@example.test"
+            },
             "note": null,
             "in_progress_at": null,
             "paid_at": null,
@@ -1685,7 +1802,16 @@
             },
             "store_credit_applied": null,
             "billing_address": null,
-            "shipping_address": "{\"name\":\"Grace Hopper\",\"street\":\"7 Rue de la Paix\",\"city\":\"Paris\",\"postal_code\":\"75002\",\"country_iso\":\"FR\",\"company\":null,\"phone\":null,\"email\":\"grace@example.test\"}",
+            "shipping_address": {
+                "name": "Grace Hopper",
+                "street": "7 Rue de la Paix",
+                "city": "Paris",
+                "postal_code": "75002",
+                "country_iso": "FR",
+                "company": null,
+                "phone": null,
+                "email": "grace@example.test"
+            },
             "note": null,
             "in_progress_at": null,
             "paid_at": null,

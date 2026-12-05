@@ -136,8 +136,9 @@ function shopsContractOrder(Order $order): array
         'free_shipping' => $order->free_shipping,
         'shipping_cost' => shopsContractMoney($order->shipping_cost),
         'store_credit_applied' => shopsContractMoney($order->store_credit_applied),
-        'billing_address' => DB::table('orders')->where('id', $order->id)->value('billing_address'),
-        'shipping_address' => DB::table('orders')->where('id', $order->id)->value('shipping_address'),
+        // The stored JSON, decoded: its keys in stored order (engines differ in escaping).
+        'billing_address' => json_decode((string) DB::table('orders')->where('id', $order->id)->value('billing_address'), true),
+        'shipping_address' => json_decode((string) DB::table('orders')->where('id', $order->id)->value('shipping_address'), true),
         'note' => $order->note,
         'in_progress_at' => shopsContractTime($order->in_progress_at),
         'paid_at' => shopsContractTime($order->paid_at),
