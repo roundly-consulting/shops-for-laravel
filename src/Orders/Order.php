@@ -56,6 +56,8 @@ use RoundlyConsulting\Shops\Support\ShopsConfig;
  * @property CarbonInterface|null $fulfilled_at
  * @property CarbonInterface|null $canceled_at
  * @property CarbonInterface|null $refunded_at
+ * @property CarbonInterface|null $charged_at When the gateway took the money (set before Paid).
+ * @property string|null $payment_reference The gateway's reference for that charge.
  * @property-read Price $price
  * @property-read Collection<int, Item> $items
  * @property-read Model|null $customer
@@ -125,6 +127,7 @@ final class Order extends Model
             'shipping_address' => AddressCast::class,
             'in_progress_at' => 'datetime',
             'paid_at' => 'datetime',
+            'charged_at' => 'datetime',
             'fulfilled_at' => 'datetime',
             'canceled_at' => 'datetime',
             'refunded_at' => 'datetime',

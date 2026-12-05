@@ -6,6 +6,16 @@ All notable changes to `shops-for-laravel` are documented in this file. The form
 
 ## Unreleased
 
+### Fixed
+
+- MySQL: concurrent checkouts no longer fail with a duplicate order number. The number generator also reads the committed orders beside the checkout's transaction, whose REPEATABLE READ snapshot hid them from the retry.
+- Checkout, cancel and fulfilment lock their variants in key order before any line references them, so two orders with the same variants in opposite order no longer deadlock.
+- A charge is recorded on the order (`charged_at`, `payment_reference`, new migration) before it moves to Paid. When that move fails, the record commits and a retried charge settles the order without charging the gateway again.
+- A failing host listener no longer turns a committed checkout, stock move or status change into an error, and no longer stops the events after it. The failure is reported.
+- The refund's store credit is granted in the refund's own transaction, so a failing `OrderStatusChanged` listener can no longer skip it.
+- `StoreCreditTender::apply()` refuses an order that is not New or InProgress.
+- Stock adjustments must fit the 32-bit stock columns, and so must the stock they leave.
+
 ## 2.0.0 - 2026-11-07
 
 ### Changed

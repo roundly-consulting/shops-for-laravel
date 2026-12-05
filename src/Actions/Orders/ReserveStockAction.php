@@ -8,6 +8,7 @@ use RoundlyConsulting\Shops\Actions\Inventory\AdjustStockAction;
 use RoundlyConsulting\Shops\Inventory\Enums\StockReason;
 use RoundlyConsulting\Shops\Inventory\Exceptions\InsufficientStockException;
 use RoundlyConsulting\Shops\Orders\Order;
+use RoundlyConsulting\Shops\Support\VariantLocks;
 
 /**
  * Reserves each order line's quantity against its variant's stock. Each hold is checked
@@ -31,7 +32,12 @@ final class ReserveStockAction
     public function execute(Order $order): void
     {
         $order->getConnection()->transaction(function () use ($order): void {
-            foreach ($order->items()->with('variant')->get() as $item) {
+            // Key order, never line order: two orders holding the same variants in opposite order
+            // must take the locks alike or deadlock.
+            $items = $order->items()->with('variant')->get()->sortBy('product_variant_id')->values();
+            VariantLocks::lock($items->pluck('product_variant_id'));
+
+            foreach ($items as $item) {
                 $variant = $item->variant;
 
                 if ($variant === null) {

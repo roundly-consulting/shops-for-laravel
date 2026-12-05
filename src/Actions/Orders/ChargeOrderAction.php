@@ -32,6 +32,11 @@ use Throwable;
  * moves to Paid (through InProgress when it is still New) before the lock is released. A
  * declined charge rolls the transaction back: the store credit it applied is returned and the
  * status is unchanged.
+ *
+ * A successful gateway charge is recorded on the order (`charged_at`, `payment_reference`) before
+ * the order moves to Paid, and that move runs in a savepoint: when it fails, the record and the
+ * applied store credit still commit and the error is thrown. A retried charge of a recorded order
+ * settles it without calling the gateway again and answers the recorded reference.
  */
 final class ChargeOrderAction
 {
@@ -43,6 +48,8 @@ final class ChargeOrderAction
 
     /**
      * @throws IllegalStatusTransitionException when the order is not New or InProgress.
+     * @throws Throwable what moving the order to Paid failed with, after the charge was recorded
+     *                   (a retry settles it without charging again).
      */
     public function execute(Order $order): PaymentResult
     {
@@ -50,37 +57,27 @@ final class ChargeOrderAction
         $original = $order->getRawOriginal();
         $relations = $order->getRelations();
         $settled = false;
+        $unsettled = null;
 
         try {
-            return $order->getConnection()->transaction(function () use ($order, &$settled): PaymentResult {
+            $result = $order->getConnection()->transaction(function () use ($order, &$settled, &$unsettled): PaymentResult {
                 $status = $this->lockChargeable($order);
 
-                $this->applyStoreCredit($order);
-
-                $due = $order->gatewayAmount();
-
-                $result = $due->isZero()
-                    ? PaymentResult::success($due)
-                    : $this->gateway->charge($order);
-
-                if (! $result->successful) {
-                    // Roll back the store credit this attempt applied: nothing was paid.
-                    throw new DeclinedCharge($result);
+                if ($order->charged_at !== null) {
+                    // An earlier attempt took the money and recorded it, then failed to settle.
+                    $result = PaymentResult::success($order->gatewayAmount(), $order->payment_reference);
+                } else {
+                    $result = $this->charge($order);
                 }
 
-                if ($status === Status::New) {
-                    $this->transition->execute($order, Status::InProgress);
-                }
-
-                $this->transition->execute($order, Status::Paid);
-
+                $unsettled = $this->settle($order, $status);
                 $settled = true;
 
                 return $result;
             });
         } catch (Throwable $e) {
             if ($settled) {
-                // The charge committed; a listener of the after-commit events threw.
+                // The charge committed; the commit's own after-commit work threw.
                 throw $e;
             }
 
@@ -94,6 +91,67 @@ final class ChargeOrderAction
             }
 
             throw $e;
+        }
+
+        if ($unsettled !== null) {
+            throw $unsettled;
+        }
+
+        return $result;
+    }
+
+    /**
+     * Store credit first, then the gateway for the rest. A successful charge is recorded on the
+     * order (`charged_at`, `payment_reference`) before anything else can fail.
+     *
+     * @throws DeclinedCharge when the gateway declines (the transaction rolls back).
+     */
+    private function charge(Order $order): PaymentResult
+    {
+        $this->applyStoreCredit($order);
+
+        $due = $order->gatewayAmount();
+
+        $result = $due->isZero()
+            ? PaymentResult::success($due)
+            : $this->gateway->charge($order);
+
+        if (! $result->successful) {
+            // Roll back the store credit this attempt applied: nothing was paid.
+            throw new DeclinedCharge($result);
+        }
+
+        if (! $result->amount->isZero()) {
+            $order->forceFill([
+                'charged_at' => now(),
+                'payment_reference' => $result->reference,
+            ])->save();
+        }
+
+        return $result;
+    }
+
+    /**
+     * Move the charged order to Paid (through InProgress when it is New) in a savepoint. A
+     * failure rolls back only the move: the charge record commits, and the error comes back.
+     */
+    private function settle(Order $order, Status $status): ?Throwable
+    {
+        try {
+            $order->getConnection()->transaction(function () use ($order, $status): void {
+                if ($status === Status::New) {
+                    $this->transition->execute($order, Status::InProgress);
+                }
+
+                $this->transition->execute($order, Status::Paid);
+            });
+
+            return null;
+        } catch (Throwable $e) {
+            // The savepoint undid the move; read the order back as it will commit.
+            $order->refresh();
+
+            return $e;
         }
     }
 

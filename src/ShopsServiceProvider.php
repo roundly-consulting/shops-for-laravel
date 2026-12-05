@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace RoundlyConsulting\Shops;
 
 use Closure;
-use Illuminate\Support\Facades\Event;
 use RoundlyConsulting\Attributes\Registry\AttributeRegistry;
 use RoundlyConsulting\Attributes\Registry\DefinitionFactory;
 use RoundlyConsulting\Money\Currency;
@@ -19,10 +18,8 @@ use RoundlyConsulting\Shops\Contracts\PaymentGateway;
 use RoundlyConsulting\Shops\Contracts\ShippingMethod;
 use RoundlyConsulting\Shops\Contracts\TaxResolver;
 use RoundlyConsulting\Shops\Discounts\CouponPackageDiscountResolver;
-use RoundlyConsulting\Shops\Orders\Events\OrderRefunded;
 use RoundlyConsulting\Shops\Orders\NumberGenerators\DefaultNumberGenerator;
 use RoundlyConsulting\Shops\Orders\NumberGenerators\NumberGenerator;
-use RoundlyConsulting\Shops\Payments\Listeners\GrantStoreCreditOnRefund;
 use RoundlyConsulting\Shops\Payments\NullPaymentGateway;
 use RoundlyConsulting\Shops\Reviews\Contracts\VerifiedPurchaseResolver;
 use RoundlyConsulting\Shops\Reviews\NullVerifiedPurchaseResolver;
@@ -104,8 +101,6 @@ final class ShopsServiceProvider extends PackageServiceProvider
         $this->registerBlueprintMacros();
 
         $this->registerProductAttributes();
-
-        Event::listen(OrderRefunded::class, GrantStoreCreditOnRefund::class);
     }
 
     /**

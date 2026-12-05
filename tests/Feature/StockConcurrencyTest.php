@@ -227,14 +227,17 @@ it('never oversells the last unit to two interleaved checkouts', function (): vo
             return;
         }
 
-        if (str_contains($query->sql, 'from "order_items"')) {
+        // Identifier quoting differs per engine ("" on PostgreSQL and SQLite, `` on MySQL).
+        $sql = str_replace(['"', '`'], '', $query->sql);
+
+        if (str_contains($sql, 'from order_items')) {
             $state['seenItems'] = true;
 
             return;
         }
 
         // A has just read its order's variants (one unit available). Run B now.
-        if ($state['seenItems'] && str_contains($query->sql, 'from "product_variants"')) {
+        if ($state['seenItems'] && str_contains($sql, 'from product_variants')) {
             $state['interleaved'] = true;
             $state['orderB'] = Shops::cart($cartB)->checkout();
             $state['reservedAfterB'] = $variant->fresh()?->reserved;

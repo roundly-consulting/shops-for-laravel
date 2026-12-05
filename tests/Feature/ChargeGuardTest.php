@@ -154,10 +154,12 @@ it('keeps a committed charge when an OrderPaid listener throws', function (): vo
         throw new RuntimeException('mailer down');
     });
 
-    // The listener runs after the charge committed: the money was taken, so the order is Paid.
-    expect(fn () => Shops::order($order)->charge())->toThrow(RuntimeException::class, 'mailer down');
+    // The listener runs after the charge committed: the money was taken, so the order is Paid
+    // and the charge answers success. The listener's failure is reported, never thrown.
+    $result = Shops::order($order)->charge();
 
-    expect($gateway->charged)->toHaveCount(1)
+    expect($result->successful)->toBeTrue()
+        ->and($gateway->charged)->toHaveCount(1)
         ->and($order->status)->toBe(Status::Paid)
         ->and($order->refresh()->status)->toBe(Status::Paid);
 });

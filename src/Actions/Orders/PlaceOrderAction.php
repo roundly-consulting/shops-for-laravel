@@ -20,6 +20,8 @@ use RoundlyConsulting\Shops\Orders\Events\OrderPlaced;
 use RoundlyConsulting\Shops\Orders\Exceptions\CheckoutRefusedException;
 use RoundlyConsulting\Shops\Orders\Order;
 use RoundlyConsulting\Shops\Products\ProductVariant;
+use RoundlyConsulting\Shops\Support\AfterCommit;
+use RoundlyConsulting\Shops\Support\VariantLocks;
 
 /**
  * Converts a cart into a placed order in a single transaction: the order takes the
@@ -73,6 +75,11 @@ final class PlaceOrderAction
                 }
             }
 
+            // The variants before any write that references them, in key order (as every stock
+            // move takes them): a line's foreign key takes a shared lock on its variant, and two
+            // checkouts each holding one while waiting for the other's update lock would deadlock.
+            VariantLocks::lock($lines->pluck('product_variant_id'));
+
             $order = new Order([
                 'status' => Status::New,
                 'currency' => $locked->currency,
@@ -113,7 +120,7 @@ final class PlaceOrderAction
             // cached before the coupon was applied.
             $order->refresh();
 
-            OrderPlaced::dispatch($order);
+            AfterCommit::dispatch($order->getConnection(), new OrderPlaced($order));
 
             return $order;
         });

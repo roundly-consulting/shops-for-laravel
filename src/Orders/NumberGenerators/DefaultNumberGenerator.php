@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace RoundlyConsulting\Shops\Orders\NumberGenerators;
 
+use Illuminate\Database\Query\Builder;
 use RoundlyConsulting\Shops\Orders\Order;
 
 /**
@@ -13,7 +14,11 @@ use RoundlyConsulting\Shops\Orders\Order;
  *
  * Two checkouts racing on the same count still compute the same candidate; the `orders.number`
  * unique index refuses the second insert and the order asks for a fresh number (see
- * {@see Order}), by which time the first is visible.
+ * {@see Order}). On PostgreSQL that retry sees the first order. MySQL's REPEATABLE READ keeps a
+ * transaction's snapshot from its first read, so the retry would generate the same number again
+ * and fail every time: on every engine but SQLite (one writer at a time) the count and the probe
+ * therefore also read the committed rows through a second connection beside the transaction, and
+ * a number counts as taken when either view holds it.
  */
 class DefaultNumberGenerator implements NumberGenerator
 {
@@ -30,10 +35,14 @@ class DefaultNumberGenerator implements NumberGenerator
 
     protected function getNextNumber(Order $order): int
     {
-        return $order->newQueryWithoutRelationships()
+        $count = $order->newQueryWithoutRelationships()
             ->withTrashed()
             ->whereYear('created_at', (string) now()->year)
-            ->count() + 1;
+            ->count();
+
+        $committed = $this->committed($order)?->whereYear('created_at', (string) now()->year)->count() ?? 0;
+
+        return max($count, $committed) + 1;
     }
 
     protected function format(int $sequence): string
@@ -46,6 +55,27 @@ class DefaultNumberGenerator implements NumberGenerator
         return $order->newQueryWithoutRelationships()
             ->withTrashed()
             ->where('number', $number)
-            ->exists();
+            ->exists()
+            || ($this->committed($order)?->where('number', $number)->exists() ?? false);
+    }
+
+    /**
+     * The orders table as committed right now, read on a second connection to the same database
+     * (null on SQLite, and outside a transaction, where the order's own reads are already fresh).
+     */
+    protected function committed(Order $order): ?Builder
+    {
+        $connection = $order->getConnection();
+
+        if ($connection->getDriverName() === 'sqlite' || $connection->transactionLevel() === 0) {
+            return null;
+        }
+
+        $name = $connection->getName().'::shops-committed';
+        $manager = app('db');
+        $committed = $manager->getConnections()[$name]
+            ?? $manager->connectUsing($name, $connection->getConfig());
+
+        return $committed->table($order->getTable())->useWritePdo();
     }
 }

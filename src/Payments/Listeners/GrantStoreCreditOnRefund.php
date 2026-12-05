@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Log;
 use RoundlyConsulting\Credits\Interfaces\Creditable;
 use RoundlyConsulting\PackageToolkit\Support\Config;
 use RoundlyConsulting\Shops\Orders\Events\OrderRefunded;
+use RoundlyConsulting\Shops\Orders\Order;
 use RoundlyConsulting\Shops\Support\ShopsConfig;
 
 /**
@@ -15,24 +16,33 @@ use RoundlyConsulting\Shops\Support\ShopsConfig;
  * grants the refunded order's total back to the buyer's store-credit bucket
  * instead of (or in addition to) a gateway refund. No-op when the order has no
  * creditable customer. A bucket that is not denominated in the order's currency is
- * skipped with a warning rather than thrown: the refund has already happened, and a
- * listener must not fail it.
+ * skipped with a warning rather than thrown: the refund goes through without it.
+ *
+ * The refund transition runs {@see self::grant()} inside its own transaction, so the credit
+ * commits with the refund or not at all and a failure leaves the order refundable again. It is
+ * no longer registered as an `OrderRefunded` listener: a failing host listener ahead of it would
+ * have skipped the grant for good. `handle()` stays for a host that wires it itself.
  */
 final class GrantStoreCreditOnRefund
 {
     public function handle(OrderRefunded $event): void
     {
+        $this->grant($event->order);
+    }
+
+    public function grant(Order $order): void
+    {
         if (! Config::boolean('shops.payment.refund_to_store_credit')) {
             return;
         }
 
-        $customer = $event->order->customer;
+        $customer = $order->customer;
 
         if (! $customer instanceof Creditable) {
             return;
         }
 
-        $final = $event->order->price->getFinalPrice();
+        $final = $order->price->getFinalPrice();
 
         if (! $final->isPositive()) {
             return;
@@ -43,7 +53,7 @@ final class GrantStoreCreditOnRefund
 
         if ($currency === null || ! $currency->equals($final->currency())) {
             Log::warning('Store-credit refund skipped: the bucket is not denominated in the order currency.', [
-                'order' => $event->order->number,
+                'order' => $order->number,
                 'bucket' => $bucket,
                 'bucket_currency' => $currency?->code,
                 'order_currency' => $final->currency()->code,
@@ -54,7 +64,7 @@ final class GrantStoreCreditOnRefund
 
         $customer->modifyCreditsMoney(
             $final,
-            description: "Store credit refund for order {$event->order->number}",
+            description: "Store credit refund for order {$order->number}",
             bucket: $bucket,
         );
     }

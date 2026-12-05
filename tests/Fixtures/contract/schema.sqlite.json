@@ -1260,6 +1260,20 @@
                 "nullable": true,
                 "default": null,
                 "auto_increment": false
+            },
+            {
+                "name": "charged_at",
+                "type": "datetime",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "payment_reference",
+                "type": "varchar",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
             }
         ],
         "indexes": [

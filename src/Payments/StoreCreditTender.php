@@ -10,6 +10,8 @@ use Illuminate\Support\Facades\Log;
 use RoundlyConsulting\Credits\Interfaces\Creditable;
 use RoundlyConsulting\Money\Exceptions\CurrencyMismatch;
 use RoundlyConsulting\Money\Money;
+use RoundlyConsulting\Shops\Orders\Enums\Status;
+use RoundlyConsulting\Shops\Orders\Exceptions\IllegalStatusTransitionException;
 use RoundlyConsulting\Shops\Orders\Order;
 use RoundlyConsulting\Shops\Payments\Exceptions\StoreCreditAlreadyAppliedException;
 use RoundlyConsulting\Shops\Payments\Exceptions\StoreCreditBucketNotDenominated;
@@ -35,12 +37,17 @@ final class StoreCreditTender
      * @throws StoreCreditBucketNotDenominated when the bucket has no currency.
      * @throws StoreCreditCurrencyMismatch when the bucket's currency is not the order's.
      * @throws CurrencyMismatch when `$amount` is in another currency than the order.
+     * @throws IllegalStatusTransitionException when the order is past InProgress: no later move
+     *                                          hands back credit debited for a canceled,
+     *                                          refunded or settled order.
      */
     public function apply(Order $order, Model&Creditable $customer, ?Money $amount = null): Money
     {
         if ($order->store_credit_applied !== null) {
             throw StoreCreditAlreadyAppliedException::forOrder($order->number);
         }
+
+        $this->assertChargeable($order->status);
 
         $total = $order->price->getFinalPrice();
         $bucket = $this->bucket();
@@ -148,10 +155,26 @@ final class StoreCreditTender
         $locked = $order->newQueryWithoutScopes()
             ->whereKey($order->getKey())
             ->lockForUpdate()
-            ->first([$order->getKeyName(), 'currency', 'store_credit_applied']);
+            ->first([$order->getKeyName(), 'currency', 'status', 'store_credit_applied']);
 
         if ($locked?->store_credit_applied !== null) {
             throw StoreCreditAlreadyAppliedException::forOrder($order->number);
+        }
+
+        if ($locked instanceof Order) {
+            $this->assertChargeable($locked->status);
+        }
+    }
+
+    /**
+     * Store credit pays only for an order that can still be charged (New or InProgress).
+     *
+     * @throws IllegalStatusTransitionException
+     */
+    private function assertChargeable(Status $status): void
+    {
+        if (! in_array($status, [Status::New, Status::InProgress], true)) {
+            throw IllegalStatusTransitionException::between($status, Status::Paid);
         }
     }
 

@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Illuminate\Support\Facades\Schema;
 
 /**
- * The package ships fourteen CREATEs wired together by nineteen real foreign keys
+ * The package ships fourteen CREATEs (and one ALTER) wired together by nineteen real foreign keys
  * (shops → products → variants → options → carts → orders → line items). Publishing
  * preserves the source directory's order, so that order has to be runnable end to
  * end from an empty database: every table must exist before anything references it.
@@ -31,11 +31,11 @@ it('creates every foreign key target before the table that references it', funct
 /**
  * The real-engine proof (R). Postgres rejects a dangling foreign key at DDL time,
  * which is exactly the enforcement SQLite lacks: the pre-fix order died on the
- * second file ("relation \"carts\" does not exist"). `migrations: 14` pins the file
+ * second file ("relation \"carts\" does not exist"). `migrations: 15` pins the file
  * count so a relocated directory cannot pass vacuously.
  */
-it('applies all fourteen migrations on postgres', function () use ($migrations): void {
-    expect($migrations)->toApplyOnConnection('pgsql', migrations: 14);
+it('applies all fifteen migrations on postgres', function () use ($migrations): void {
+    expect($migrations)->toApplyOnConnection('pgsql', migrations: 15);
 })->skip(fn (): bool => ! test()->connectionAvailable('pgsql'), 'no postgres connection available');
 
 /**

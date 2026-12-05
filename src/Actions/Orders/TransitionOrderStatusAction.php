@@ -12,7 +12,9 @@ use RoundlyConsulting\Shops\Orders\Events\OrderRefunded;
 use RoundlyConsulting\Shops\Orders\Events\OrderStatusChanged;
 use RoundlyConsulting\Shops\Orders\Exceptions\IllegalStatusTransitionException;
 use RoundlyConsulting\Shops\Orders\Order;
+use RoundlyConsulting\Shops\Payments\Listeners\GrantStoreCreditOnRefund;
 use RoundlyConsulting\Shops\Payments\StoreCreditTender;
+use RoundlyConsulting\Shops\Support\AfterCommit;
 use Throwable;
 
 /**
@@ -20,15 +22,18 @@ use Throwable;
  * transition map, stamping the matching timestamp column, persisting the
  * change, and firing the generic and status-specific events. The current status is
  * read under the order's row lock, so two requests can never both make the same move.
- * Canceling also returns any store credit applied to the order to the buyer. A move that fails
- * (an illegal transition, or a fulfilment that cannot sell its stock) changes nothing — in the
- * database or on the in-memory order.
+ * Canceling also returns any store credit applied to the order to the buyer; refunding grants
+ * the store credit (`shops.payment.refund_to_store_credit`) in the same transaction. A move that
+ * fails (an illegal transition, or a fulfilment that cannot sell its stock) changes nothing — in
+ * the database or on the in-memory order. The events fire once the move commits; a failing
+ * listener is reported, never thrown (the move happened), and the events after it still fire.
  */
 final class TransitionOrderStatusAction
 {
     public function __construct(
         private readonly ReleaseStockAction $releaseStock,
         private readonly StoreCreditTender $storeCredit,
+        private readonly GrantStoreCreditOnRefund $refundCredit,
     ) {}
 
     public function execute(Order $order, Status $to): Order
@@ -49,7 +54,7 @@ final class TransitionOrderStatusAction
             throw $e;
         }
 
-        OrderStatusChanged::dispatch($order, $from, $to);
+        AfterCommit::dispatch($order->getConnection(), new OrderStatusChanged($order, $from, $to));
 
         $this->dispatchSpecificEvent($order, $to);
 
@@ -80,6 +85,12 @@ final class TransitionOrderStatusAction
             if ($to === Status::Canceled) {
                 // A canceled order was never paid: hand back any store credit applied to it.
                 $this->storeCredit->restore($order);
+            }
+
+            if ($to === Status::Refunded) {
+                // The refund's store credit is the package's own write: it commits with the
+                // refund or not at all, so a failure leaves the order refundable again.
+                $this->refundCredit->grant($order);
             }
 
             return $from;
@@ -123,12 +134,16 @@ final class TransitionOrderStatusAction
 
     private function dispatchSpecificEvent(Order $order, Status $to): void
     {
-        match ($to) {
-            Status::Paid => OrderPaid::dispatch($order),
-            Status::Fulfilled => OrderFulfilled::dispatch($order),
-            Status::Canceled => OrderCanceled::dispatch($order),
-            Status::Refunded => OrderRefunded::dispatch($order),
+        $event = match ($to) {
+            Status::Paid => new OrderPaid($order),
+            Status::Fulfilled => new OrderFulfilled($order),
+            Status::Canceled => new OrderCanceled($order),
+            Status::Refunded => new OrderRefunded($order),
             Status::New, Status::InProgress => null,
         };
+
+        if ($event !== null) {
+            AfterCommit::dispatch($order->getConnection(), $event);
+        }
     }
 }

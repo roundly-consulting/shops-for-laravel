@@ -7,6 +7,7 @@ namespace RoundlyConsulting\Shops\Actions\Orders;
 use RoundlyConsulting\Shops\Actions\Inventory\AdjustStockAction;
 use RoundlyConsulting\Shops\Inventory\Enums\StockReason;
 use RoundlyConsulting\Shops\Orders\Order;
+use RoundlyConsulting\Shops\Support\VariantLocks;
 
 /**
  * Releases the stock previously reserved for an order. Used when an order is
@@ -28,7 +29,12 @@ final class ReleaseStockAction
     public function execute(Order $order, bool $sell = false): void
     {
         $order->getConnection()->transaction(function () use ($order, $sell): void {
-            foreach ($order->items()->with('variant')->get() as $item) {
+            // Key order, never line order: two orders holding the same variants in opposite order
+            // must take the locks alike or deadlock.
+            $items = $order->items()->with('variant')->get()->sortBy('product_variant_id')->values();
+            VariantLocks::lock($items->pluck('product_variant_id'));
+
+            foreach ($items as $item) {
                 $variant = $item->variant;
 
                 if ($variant === null) {
