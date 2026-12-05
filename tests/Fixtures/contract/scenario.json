@@ -1,0 +1,2153 @@
+{
+    "catalog": {
+        "shops": [
+            {
+                "name": {
+                    "en": "Main Store",
+                    "sk": "Hlavný obchod"
+                },
+                "slug": {
+                    "en": "main-store",
+                    "sk": "hlavny-obchod"
+                },
+                "currency": "EUR"
+            },
+            {
+                "name": {
+                    "en": "Main Store",
+                    "sk": "Výpredaj"
+                },
+                "slug": {
+                    "en": "main-store-2",
+                    "sk": "vypredaj"
+                },
+                "currency": "EUR"
+            }
+        ],
+        "products": [
+            {
+                "shop": "main-store",
+                "name": {
+                    "en": "Oak Chair",
+                    "sk": "Dubová stolička"
+                },
+                "slug": {
+                    "en": "oak-chair",
+                    "sk": "dubova-stolicka"
+                },
+                "description": {
+                    "en": "Solid oak."
+                },
+                "name_sk": "Dubová stolička",
+                "name_de": "Oak Chair",
+                "price": {
+                    "minor": "0",
+                    "decimal": "0.00",
+                    "currency": "EUR"
+                },
+                "default_variant": "OAK-CHAIR-DEFAULT",
+                "variants": [
+                    "OAK-CHAIR-DEFAULT",
+                    "STICKER"
+                ],
+                "categories": [
+                    "chairs"
+                ]
+            },
+            {
+                "shop": "main-store",
+                "name": {
+                    "en": "Oak Chair",
+                    "sk": "Dubová stolička"
+                },
+                "slug": {
+                    "en": "oak-chair-2",
+                    "sk": "dubova-stolicka-2"
+                },
+                "description": [],
+                "name_sk": "Dubová stolička",
+                "name_de": "Oak Chair",
+                "price": {
+                    "minor": "0",
+                    "decimal": "0.00",
+                    "currency": "EUR"
+                },
+                "default_variant": "OAK-CHAIR-2-DEFAULT",
+                "variants": [
+                    "OAK-CHAIR-2-DEFAULT"
+                ],
+                "categories": [
+                    "chairs"
+                ]
+            },
+            {
+                "shop": "main-store-2",
+                "name": {
+                    "en": "Oak Chair"
+                },
+                "slug": {
+                    "en": "oak-chair"
+                },
+                "description": [],
+                "name_sk": "Oak Chair",
+                "name_de": "Oak Chair",
+                "price": {
+                    "minor": "0",
+                    "decimal": "0.00",
+                    "currency": "EUR"
+                },
+                "default_variant": "OAK-CHAIR-DEFAULT",
+                "variants": [
+                    "OAK-CHAIR-DEFAULT"
+                ],
+                "categories": []
+            },
+            {
+                "shop": "main-store",
+                "name": {
+                    "en": "T-Shirt",
+                    "sk": "Tričko"
+                },
+                "slug": {
+                    "en": "t-shirt",
+                    "sk": "tricko"
+                },
+                "description": [],
+                "name_sk": "Tričko",
+                "name_de": "T-Shirt",
+                "price": {
+                    "minor": "0",
+                    "decimal": "0.00",
+                    "currency": "EUR"
+                },
+                "default_variant": "T-SHIRT-DEFAULT",
+                "variants": [
+                    "T-SHIRT-DEFAULT",
+                    "TS-S",
+                    "TS-M"
+                ],
+                "categories": []
+            }
+        ],
+        "category": {
+            "name": {
+                "en": "Chairs",
+                "sk": "Stoličky"
+            },
+            "slug": {
+                "en": "chairs",
+                "sk": "stolicky"
+            }
+        },
+        "variant_for_s": "TS-S",
+        "variant_for_m": "TS-M",
+        "variant_for_both": null,
+        "options": [
+            {
+                "name": "Size",
+                "values": [
+                    "S",
+                    "M"
+                ]
+            }
+        ],
+        "in_stock": [
+            "STICKER",
+            "TS-S"
+        ],
+        "outlet_chair_slug": {
+            "en": "oak-chair"
+        }
+    },
+    "tax": {
+        "standard_de": {
+            "basis_points": 2100,
+            "tax_class": "standard",
+            "country": "DE",
+            "label": "DE VAT high"
+        },
+        "standard_de_lower": {
+            "basis_points": 2100,
+            "tax_class": "standard",
+            "country": "DE",
+            "label": "DE VAT high"
+        },
+        "standard_fr": {
+            "basis_points": 2000,
+            "tax_class": "standard",
+            "country": null,
+            "label": "Standard VAT"
+        },
+        "standard_none": {
+            "basis_points": 2000,
+            "tax_class": "standard",
+            "country": null,
+            "label": "Standard VAT"
+        },
+        "reduced_de": {
+            "basis_points": 700,
+            "tax_class": "reduced",
+            "country": null,
+            "label": "Reduced"
+        },
+        "books_de": {
+            "basis_points": 550,
+            "tax_class": "books",
+            "country": "FR",
+            "label": "Books FR"
+        },
+        "zero": {
+            "basis_points": 0,
+            "tax_class": "zero",
+            "country": "DE",
+            "label": null
+        },
+        "unknown_class": {
+            "basis_points": 2000,
+            "tax_class": "luxury",
+            "country": "DE",
+            "label": null
+        },
+        "no_shop": {
+            "basis_points": 1000,
+            "tax_class": "reduced",
+            "country": "DE",
+            "label": null
+        },
+        "outlet": {
+            "basis_points": 2000,
+            "tax_class": "standard",
+            "country": "DE",
+            "label": null
+        },
+        "config_reduced": {
+            "basis_points": 1000,
+            "tax_class": "reduced",
+            "country": "SK",
+            "label": null
+        },
+        "stored_countries": [
+            null,
+            "DE",
+            "DE",
+            "AT",
+            null,
+            null,
+            "FR"
+        ]
+    },
+    "address_book": {
+        "billing": {
+            "name": "Ada Lovelace",
+            "street": "1 Hauptstraße",
+            "city": "Berlin",
+            "postal_code": "10115",
+            "country_iso": "DE",
+            "company": "Analytical Engines",
+            "phone": "+49 30 1234",
+            "email": null
+        },
+        "shipping": {
+            "name": "Ada Lovelace",
+            "street": "1 Hauptstraße",
+            "city": "Berlin",
+            "postal_code": "10115",
+            "country_iso": "DE",
+            "company": "Analytical Engines",
+            "phone": "+49 30 1234",
+            "email": null
+        },
+        "without_copy": null
+    },
+    "cart": {
+        "guest": false,
+        "merged_quantity": 3,
+        "lines": [
+            {
+                "name": "Small",
+                "sku": "TS-S",
+                "quantity": 3,
+                "price": {
+                    "minor": "1999",
+                    "decimal": "19.99",
+                    "currency": "EUR"
+                },
+                "tax_class": "standard"
+            },
+            {
+                "name": "T-Shirt",
+                "sku": "TS-M",
+                "quantity": 1,
+                "price": {
+                    "minor": "2499",
+                    "decimal": "24.99",
+                    "currency": "EUR"
+                },
+                "tax_class": "reduced"
+            },
+            {
+                "name": "Sticker",
+                "sku": "STICKER",
+                "quantity": 2,
+                "price": {
+                    "minor": "150",
+                    "decimal": "1.50",
+                    "currency": "EUR"
+                },
+                "tax_class": "standard"
+            }
+        ],
+        "price": {
+            "subtotal": {
+                "minor": "8796",
+                "decimal": "87.96",
+                "currency": "EUR"
+            },
+            "discount": {
+                "minor": "0",
+                "decimal": "0.00",
+                "currency": "EUR"
+            },
+            "after_discount": {
+                "minor": "8796",
+                "decimal": "87.96",
+                "currency": "EUR"
+            },
+            "net": {
+                "minor": "7584",
+                "decimal": "75.84",
+                "currency": "EUR"
+            },
+            "tax": {
+                "minor": "1212",
+                "decimal": "12.12",
+                "currency": "EUR"
+            },
+            "shipping": {
+                "minor": "0",
+                "decimal": "0.00",
+                "currency": "EUR"
+            },
+            "final": {
+                "minor": "8796",
+                "decimal": "87.96",
+                "currency": "EUR"
+            },
+            "tax_summary": [
+                {
+                    "rate": 700,
+                    "net": {
+                        "minor": "2336",
+                        "decimal": "23.36",
+                        "currency": "EUR"
+                    },
+                    "tax": {
+                        "minor": "163",
+                        "decimal": "1.63",
+                        "currency": "EUR"
+                    },
+                    "gross": {
+                        "minor": "2499",
+                        "decimal": "24.99",
+                        "currency": "EUR"
+                    }
+                },
+                {
+                    "rate": 2000,
+                    "net": {
+                        "minor": "5248",
+                        "decimal": "52.48",
+                        "currency": "EUR"
+                    },
+                    "tax": {
+                        "minor": "1049",
+                        "decimal": "10.49",
+                        "currency": "EUR"
+                    },
+                    "gross": {
+                        "minor": "6297",
+                        "decimal": "62.97",
+                        "currency": "EUR"
+                    }
+                }
+            ]
+        },
+        "price_save10": {
+            "subtotal": {
+                "minor": "8796",
+                "decimal": "87.96",
+                "currency": "EUR"
+            },
+            "discount": {
+                "minor": "880",
+                "decimal": "8.80",
+                "currency": "EUR"
+            },
+            "after_discount": {
+                "minor": "7916",
+                "decimal": "79.16",
+                "currency": "EUR"
+            },
+            "net": {
+                "minor": "6825",
+                "decimal": "68.25",
+                "currency": "EUR"
+            },
+            "tax": {
+                "minor": "1091",
+                "decimal": "10.91",
+                "currency": "EUR"
+            },
+            "shipping": {
+                "minor": "0",
+                "decimal": "0.00",
+                "currency": "EUR"
+            },
+            "final": {
+                "minor": "7916",
+                "decimal": "79.16",
+                "currency": "EUR"
+            },
+            "tax_summary": [
+                {
+                    "rate": 700,
+                    "net": {
+                        "minor": "2102",
+                        "decimal": "21.02",
+                        "currency": "EUR"
+                    },
+                    "tax": {
+                        "minor": "147",
+                        "decimal": "1.47",
+                        "currency": "EUR"
+                    },
+                    "gross": {
+                        "minor": "2249",
+                        "decimal": "22.49",
+                        "currency": "EUR"
+                    }
+                },
+                {
+                    "rate": 2000,
+                    "net": {
+                        "minor": "4723",
+                        "decimal": "47.23",
+                        "currency": "EUR"
+                    },
+                    "tax": {
+                        "minor": "944",
+                        "decimal": "9.44",
+                        "currency": "EUR"
+                    },
+                    "gross": {
+                        "minor": "5667",
+                        "decimal": "56.67",
+                        "currency": "EUR"
+                    }
+                }
+            ]
+        },
+        "price_unknown": {
+            "subtotal": {
+                "minor": "8796",
+                "decimal": "87.96",
+                "currency": "EUR"
+            },
+            "discount": {
+                "minor": "0",
+                "decimal": "0.00",
+                "currency": "EUR"
+            },
+            "after_discount": {
+                "minor": "8796",
+                "decimal": "87.96",
+                "currency": "EUR"
+            },
+            "net": {
+                "minor": "7584",
+                "decimal": "75.84",
+                "currency": "EUR"
+            },
+            "tax": {
+                "minor": "1212",
+                "decimal": "12.12",
+                "currency": "EUR"
+            },
+            "shipping": {
+                "minor": "0",
+                "decimal": "0.00",
+                "currency": "EUR"
+            },
+            "final": {
+                "minor": "8796",
+                "decimal": "87.96",
+                "currency": "EUR"
+            },
+            "tax_summary": [
+                {
+                    "rate": 700,
+                    "net": {
+                        "minor": "2336",
+                        "decimal": "23.36",
+                        "currency": "EUR"
+                    },
+                    "tax": {
+                        "minor": "163",
+                        "decimal": "1.63",
+                        "currency": "EUR"
+                    },
+                    "gross": {
+                        "minor": "2499",
+                        "decimal": "24.99",
+                        "currency": "EUR"
+                    }
+                },
+                {
+                    "rate": 2000,
+                    "net": {
+                        "minor": "5248",
+                        "decimal": "52.48",
+                        "currency": "EUR"
+                    },
+                    "tax": {
+                        "minor": "1049",
+                        "decimal": "10.49",
+                        "currency": "EUR"
+                    },
+                    "gross": {
+                        "minor": "6297",
+                        "decimal": "62.97",
+                        "currency": "EUR"
+                    }
+                }
+            ]
+        },
+        "preview_save10": {
+            "discount": {
+                "minor": "900",
+                "decimal": "9.00",
+                "currency": "EUR"
+            },
+            "free_shipping": true,
+            "found": false
+        }
+    },
+    "checkout": {
+        "order": {
+            "number": "26000001",
+            "status": "New",
+            "currency": "EUR",
+            "price_type": "gross",
+            "customer_type": "customer",
+            "coupon_code": "SAVE10",
+            "discount": {
+                "minor": "880",
+                "decimal": "8.80",
+                "currency": "EUR"
+            },
+            "free_shipping": false,
+            "shipping_cost": {
+                "minor": "490",
+                "decimal": "4.90",
+                "currency": "EUR"
+            },
+            "store_credit_applied": null,
+            "billing_address": "{\"name\":\"Ada Lovelace\",\"street\":\"1 Hauptstra\\u00dfe\",\"city\":\"Berlin\",\"postal_code\":\"10115\",\"country_iso\":\"DE\",\"company\":\"Analytical Engines\",\"phone\":\"+49 30 1234\",\"email\":null}",
+            "shipping_address": "{\"name\":\"Ada Lovelace\",\"street\":\"1 Hauptstra\\u00dfe\",\"city\":\"Berlin\",\"postal_code\":\"10115\",\"country_iso\":\"DE\",\"company\":\"Analytical Engines\",\"phone\":\"+49 30 1234\",\"email\":null}",
+            "note": "Leave at the door",
+            "in_progress_at": null,
+            "paid_at": null,
+            "fulfilled_at": null,
+            "canceled_at": null,
+            "refunded_at": null,
+            "items": [
+                {
+                    "name": "Small",
+                    "sku": "TS-S",
+                    "quantity": 3,
+                    "price": {
+                        "minor": "1999",
+                        "decimal": "19.99",
+                        "currency": "EUR"
+                    },
+                    "tax_class": "standard",
+                    "tax_rate": 2100,
+                    "tax_label": "DE VAT high",
+                    "in_order_shop": true
+                },
+                {
+                    "name": "T-Shirt",
+                    "sku": "TS-M",
+                    "quantity": 1,
+                    "price": {
+                        "minor": "2499",
+                        "decimal": "24.99",
+                        "currency": "EUR"
+                    },
+                    "tax_class": "reduced",
+                    "tax_rate": 700,
+                    "tax_label": "Reduced",
+                    "in_order_shop": true
+                },
+                {
+                    "name": "Sticker",
+                    "sku": "STICKER",
+                    "quantity": 2,
+                    "price": {
+                        "minor": "150",
+                        "decimal": "1.50",
+                        "currency": "EUR"
+                    },
+                    "tax_class": "standard",
+                    "tax_rate": 2100,
+                    "tax_label": "DE VAT high",
+                    "in_order_shop": true
+                }
+            ],
+            "price": {
+                "subtotal": {
+                    "minor": "8796",
+                    "decimal": "87.96",
+                    "currency": "EUR"
+                },
+                "discount": {
+                    "minor": "880",
+                    "decimal": "8.80",
+                    "currency": "EUR"
+                },
+                "after_discount": {
+                    "minor": "7916",
+                    "decimal": "79.16",
+                    "currency": "EUR"
+                },
+                "net": {
+                    "minor": "6785",
+                    "decimal": "67.85",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "1131",
+                    "decimal": "11.31",
+                    "currency": "EUR"
+                },
+                "shipping": {
+                    "minor": "490",
+                    "decimal": "4.90",
+                    "currency": "EUR"
+                },
+                "final": {
+                    "minor": "8406",
+                    "decimal": "84.06",
+                    "currency": "EUR"
+                },
+                "tax_summary": [
+                    {
+                        "rate": 700,
+                        "net": {
+                            "minor": "2102",
+                            "decimal": "21.02",
+                            "currency": "EUR"
+                        },
+                        "tax": {
+                            "minor": "147",
+                            "decimal": "1.47",
+                            "currency": "EUR"
+                        },
+                        "gross": {
+                            "minor": "2249",
+                            "decimal": "22.49",
+                            "currency": "EUR"
+                        }
+                    },
+                    {
+                        "rate": 2100,
+                        "net": {
+                            "minor": "4683",
+                            "decimal": "46.83",
+                            "currency": "EUR"
+                        },
+                        "tax": {
+                            "minor": "984",
+                            "decimal": "9.84",
+                            "currency": "EUR"
+                        },
+                        "gross": {
+                            "minor": "5667",
+                            "decimal": "56.67",
+                            "currency": "EUR"
+                        }
+                    }
+                ]
+            },
+            "gateway_amount": {
+                "minor": "8406",
+                "decimal": "84.06",
+                "currency": "EUR"
+            }
+        },
+        "cart_lines_left": 0,
+        "coupon_usage": 1,
+        "stock": {
+            "OAK-CHAIR-2-DEFAULT": {
+                "stock": 0,
+                "reserved": 0,
+                "available": 0
+            },
+            "OAK-CHAIR-DEFAULT": {
+                "stock": 0,
+                "reserved": 0,
+                "available": 0
+            },
+            "STICKER": {
+                "stock": 0,
+                "reserved": 2,
+                "available": -2
+            },
+            "T-SHIRT-DEFAULT": {
+                "stock": 0,
+                "reserved": 0,
+                "available": 0
+            },
+            "TS-M": {
+                "stock": 3,
+                "reserved": 1,
+                "available": 2
+            },
+            "TS-S": {
+                "stock": 10,
+                "reserved": 3,
+                "available": 7
+            }
+        },
+        "double_submit": "Cart [{cart}] is empty: there is nothing to check out."
+    },
+    "charge": {
+        "result": {
+            "successful": true,
+            "amount": {
+                "minor": "7406",
+                "decimal": "74.06",
+                "currency": "EUR"
+            },
+            "reference": null,
+            "message": null
+        },
+        "order": {
+            "number": "26000001",
+            "status": "Paid",
+            "currency": "EUR",
+            "price_type": "gross",
+            "customer_type": "customer",
+            "coupon_code": "SAVE10",
+            "discount": {
+                "minor": "880",
+                "decimal": "8.80",
+                "currency": "EUR"
+            },
+            "free_shipping": false,
+            "shipping_cost": {
+                "minor": "490",
+                "decimal": "4.90",
+                "currency": "EUR"
+            },
+            "store_credit_applied": {
+                "minor": "1000",
+                "decimal": "10.00",
+                "currency": "EUR"
+            },
+            "billing_address": "{\"name\":\"Ada Lovelace\",\"street\":\"1 Hauptstra\\u00dfe\",\"city\":\"Berlin\",\"postal_code\":\"10115\",\"country_iso\":\"DE\",\"company\":\"Analytical Engines\",\"phone\":\"+49 30 1234\",\"email\":null}",
+            "shipping_address": "{\"name\":\"Ada Lovelace\",\"street\":\"1 Hauptstra\\u00dfe\",\"city\":\"Berlin\",\"postal_code\":\"10115\",\"country_iso\":\"DE\",\"company\":\"Analytical Engines\",\"phone\":\"+49 30 1234\",\"email\":null}",
+            "note": "Leave at the door",
+            "in_progress_at": "2026-03-15 10:00:00",
+            "paid_at": "2026-03-15 10:00:00",
+            "fulfilled_at": null,
+            "canceled_at": null,
+            "refunded_at": null,
+            "items": [
+                {
+                    "name": "Small",
+                    "sku": "TS-S",
+                    "quantity": 3,
+                    "price": {
+                        "minor": "1999",
+                        "decimal": "19.99",
+                        "currency": "EUR"
+                    },
+                    "tax_class": "standard",
+                    "tax_rate": 2100,
+                    "tax_label": "DE VAT high",
+                    "in_order_shop": true
+                },
+                {
+                    "name": "T-Shirt",
+                    "sku": "TS-M",
+                    "quantity": 1,
+                    "price": {
+                        "minor": "2499",
+                        "decimal": "24.99",
+                        "currency": "EUR"
+                    },
+                    "tax_class": "reduced",
+                    "tax_rate": 700,
+                    "tax_label": "Reduced",
+                    "in_order_shop": true
+                },
+                {
+                    "name": "Sticker",
+                    "sku": "STICKER",
+                    "quantity": 2,
+                    "price": {
+                        "minor": "150",
+                        "decimal": "1.50",
+                        "currency": "EUR"
+                    },
+                    "tax_class": "standard",
+                    "tax_rate": 2100,
+                    "tax_label": "DE VAT high",
+                    "in_order_shop": true
+                }
+            ],
+            "price": {
+                "subtotal": {
+                    "minor": "8796",
+                    "decimal": "87.96",
+                    "currency": "EUR"
+                },
+                "discount": {
+                    "minor": "880",
+                    "decimal": "8.80",
+                    "currency": "EUR"
+                },
+                "after_discount": {
+                    "minor": "7916",
+                    "decimal": "79.16",
+                    "currency": "EUR"
+                },
+                "net": {
+                    "minor": "6785",
+                    "decimal": "67.85",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "1131",
+                    "decimal": "11.31",
+                    "currency": "EUR"
+                },
+                "shipping": {
+                    "minor": "490",
+                    "decimal": "4.90",
+                    "currency": "EUR"
+                },
+                "final": {
+                    "minor": "8406",
+                    "decimal": "84.06",
+                    "currency": "EUR"
+                },
+                "tax_summary": [
+                    {
+                        "rate": 700,
+                        "net": {
+                            "minor": "2102",
+                            "decimal": "21.02",
+                            "currency": "EUR"
+                        },
+                        "tax": {
+                            "minor": "147",
+                            "decimal": "1.47",
+                            "currency": "EUR"
+                        },
+                        "gross": {
+                            "minor": "2249",
+                            "decimal": "22.49",
+                            "currency": "EUR"
+                        }
+                    },
+                    {
+                        "rate": 2100,
+                        "net": {
+                            "minor": "4683",
+                            "decimal": "46.83",
+                            "currency": "EUR"
+                        },
+                        "tax": {
+                            "minor": "984",
+                            "decimal": "9.84",
+                            "currency": "EUR"
+                        },
+                        "gross": {
+                            "minor": "5667",
+                            "decimal": "56.67",
+                            "currency": "EUR"
+                        }
+                    }
+                ]
+            },
+            "gateway_amount": {
+                "minor": "7406",
+                "decimal": "74.06",
+                "currency": "EUR"
+            }
+        },
+        "credit_balance": 0,
+        "second_charge": "Cannot transition an order from [Paid] to [Paid].",
+        "apply_twice": "Store credit has already been applied to order 26000001."
+    },
+    "fulfil": {
+        "order": {
+            "number": "26000001",
+            "status": "Fulfilled",
+            "currency": "EUR",
+            "price_type": "gross",
+            "customer_type": "customer",
+            "coupon_code": "SAVE10",
+            "discount": {
+                "minor": "880",
+                "decimal": "8.80",
+                "currency": "EUR"
+            },
+            "free_shipping": false,
+            "shipping_cost": {
+                "minor": "490",
+                "decimal": "4.90",
+                "currency": "EUR"
+            },
+            "store_credit_applied": {
+                "minor": "1000",
+                "decimal": "10.00",
+                "currency": "EUR"
+            },
+            "billing_address": "{\"name\":\"Ada Lovelace\",\"street\":\"1 Hauptstra\\u00dfe\",\"city\":\"Berlin\",\"postal_code\":\"10115\",\"country_iso\":\"DE\",\"company\":\"Analytical Engines\",\"phone\":\"+49 30 1234\",\"email\":null}",
+            "shipping_address": "{\"name\":\"Ada Lovelace\",\"street\":\"1 Hauptstra\\u00dfe\",\"city\":\"Berlin\",\"postal_code\":\"10115\",\"country_iso\":\"DE\",\"company\":\"Analytical Engines\",\"phone\":\"+49 30 1234\",\"email\":null}",
+            "note": "Leave at the door",
+            "in_progress_at": "2026-03-15 10:00:00",
+            "paid_at": "2026-03-15 10:00:00",
+            "fulfilled_at": "2026-03-15 11:00:00",
+            "canceled_at": null,
+            "refunded_at": null,
+            "items": [
+                {
+                    "name": "Small",
+                    "sku": "TS-S",
+                    "quantity": 3,
+                    "price": {
+                        "minor": "1999",
+                        "decimal": "19.99",
+                        "currency": "EUR"
+                    },
+                    "tax_class": "standard",
+                    "tax_rate": 2100,
+                    "tax_label": "DE VAT high",
+                    "in_order_shop": true
+                },
+                {
+                    "name": "T-Shirt",
+                    "sku": "TS-M",
+                    "quantity": 1,
+                    "price": {
+                        "minor": "2499",
+                        "decimal": "24.99",
+                        "currency": "EUR"
+                    },
+                    "tax_class": "reduced",
+                    "tax_rate": 700,
+                    "tax_label": "Reduced",
+                    "in_order_shop": true
+                },
+                {
+                    "name": "Sticker",
+                    "sku": "STICKER",
+                    "quantity": 2,
+                    "price": {
+                        "minor": "150",
+                        "decimal": "1.50",
+                        "currency": "EUR"
+                    },
+                    "tax_class": "standard",
+                    "tax_rate": 2100,
+                    "tax_label": "DE VAT high",
+                    "in_order_shop": true
+                }
+            ],
+            "price": {
+                "subtotal": {
+                    "minor": "8796",
+                    "decimal": "87.96",
+                    "currency": "EUR"
+                },
+                "discount": {
+                    "minor": "880",
+                    "decimal": "8.80",
+                    "currency": "EUR"
+                },
+                "after_discount": {
+                    "minor": "7916",
+                    "decimal": "79.16",
+                    "currency": "EUR"
+                },
+                "net": {
+                    "minor": "6785",
+                    "decimal": "67.85",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "1131",
+                    "decimal": "11.31",
+                    "currency": "EUR"
+                },
+                "shipping": {
+                    "minor": "490",
+                    "decimal": "4.90",
+                    "currency": "EUR"
+                },
+                "final": {
+                    "minor": "8406",
+                    "decimal": "84.06",
+                    "currency": "EUR"
+                },
+                "tax_summary": [
+                    {
+                        "rate": 700,
+                        "net": {
+                            "minor": "2102",
+                            "decimal": "21.02",
+                            "currency": "EUR"
+                        },
+                        "tax": {
+                            "minor": "147",
+                            "decimal": "1.47",
+                            "currency": "EUR"
+                        },
+                        "gross": {
+                            "minor": "2249",
+                            "decimal": "22.49",
+                            "currency": "EUR"
+                        }
+                    },
+                    {
+                        "rate": 2100,
+                        "net": {
+                            "minor": "4683",
+                            "decimal": "46.83",
+                            "currency": "EUR"
+                        },
+                        "tax": {
+                            "minor": "984",
+                            "decimal": "9.84",
+                            "currency": "EUR"
+                        },
+                        "gross": {
+                            "minor": "5667",
+                            "decimal": "56.67",
+                            "currency": "EUR"
+                        }
+                    }
+                ]
+            },
+            "gateway_amount": {
+                "minor": "7406",
+                "decimal": "74.06",
+                "currency": "EUR"
+            }
+        },
+        "stock": {
+            "OAK-CHAIR-2-DEFAULT": {
+                "stock": 0,
+                "reserved": 0,
+                "available": 0
+            },
+            "OAK-CHAIR-DEFAULT": {
+                "stock": 0,
+                "reserved": 0,
+                "available": 0
+            },
+            "STICKER": {
+                "stock": -2,
+                "reserved": 0,
+                "available": -2
+            },
+            "T-SHIRT-DEFAULT": {
+                "stock": 0,
+                "reserved": 0,
+                "available": 0
+            },
+            "TS-M": {
+                "stock": 2,
+                "reserved": 0,
+                "available": 2
+            },
+            "TS-S": {
+                "stock": 7,
+                "reserved": 0,
+                "available": 7
+            }
+        }
+    },
+    "refund": {
+        "order": {
+            "number": "26000001",
+            "status": "Refunded",
+            "currency": "EUR",
+            "price_type": "gross",
+            "customer_type": "customer",
+            "coupon_code": "SAVE10",
+            "discount": {
+                "minor": "880",
+                "decimal": "8.80",
+                "currency": "EUR"
+            },
+            "free_shipping": false,
+            "shipping_cost": {
+                "minor": "490",
+                "decimal": "4.90",
+                "currency": "EUR"
+            },
+            "store_credit_applied": {
+                "minor": "1000",
+                "decimal": "10.00",
+                "currency": "EUR"
+            },
+            "billing_address": "{\"name\":\"Ada Lovelace\",\"street\":\"1 Hauptstra\\u00dfe\",\"city\":\"Berlin\",\"postal_code\":\"10115\",\"country_iso\":\"DE\",\"company\":\"Analytical Engines\",\"phone\":\"+49 30 1234\",\"email\":null}",
+            "shipping_address": "{\"name\":\"Ada Lovelace\",\"street\":\"1 Hauptstra\\u00dfe\",\"city\":\"Berlin\",\"postal_code\":\"10115\",\"country_iso\":\"DE\",\"company\":\"Analytical Engines\",\"phone\":\"+49 30 1234\",\"email\":null}",
+            "note": "Leave at the door",
+            "in_progress_at": "2026-03-15 10:00:00",
+            "paid_at": "2026-03-15 10:00:00",
+            "fulfilled_at": "2026-03-15 11:00:00",
+            "canceled_at": null,
+            "refunded_at": "2026-03-15 12:00:00",
+            "items": [
+                {
+                    "name": "Small",
+                    "sku": "TS-S",
+                    "quantity": 3,
+                    "price": {
+                        "minor": "1999",
+                        "decimal": "19.99",
+                        "currency": "EUR"
+                    },
+                    "tax_class": "standard",
+                    "tax_rate": 2100,
+                    "tax_label": "DE VAT high",
+                    "in_order_shop": true
+                },
+                {
+                    "name": "T-Shirt",
+                    "sku": "TS-M",
+                    "quantity": 1,
+                    "price": {
+                        "minor": "2499",
+                        "decimal": "24.99",
+                        "currency": "EUR"
+                    },
+                    "tax_class": "reduced",
+                    "tax_rate": 700,
+                    "tax_label": "Reduced",
+                    "in_order_shop": true
+                },
+                {
+                    "name": "Sticker",
+                    "sku": "STICKER",
+                    "quantity": 2,
+                    "price": {
+                        "minor": "150",
+                        "decimal": "1.50",
+                        "currency": "EUR"
+                    },
+                    "tax_class": "standard",
+                    "tax_rate": 2100,
+                    "tax_label": "DE VAT high",
+                    "in_order_shop": true
+                }
+            ],
+            "price": {
+                "subtotal": {
+                    "minor": "8796",
+                    "decimal": "87.96",
+                    "currency": "EUR"
+                },
+                "discount": {
+                    "minor": "880",
+                    "decimal": "8.80",
+                    "currency": "EUR"
+                },
+                "after_discount": {
+                    "minor": "7916",
+                    "decimal": "79.16",
+                    "currency": "EUR"
+                },
+                "net": {
+                    "minor": "6785",
+                    "decimal": "67.85",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "1131",
+                    "decimal": "11.31",
+                    "currency": "EUR"
+                },
+                "shipping": {
+                    "minor": "490",
+                    "decimal": "4.90",
+                    "currency": "EUR"
+                },
+                "final": {
+                    "minor": "8406",
+                    "decimal": "84.06",
+                    "currency": "EUR"
+                },
+                "tax_summary": [
+                    {
+                        "rate": 700,
+                        "net": {
+                            "minor": "2102",
+                            "decimal": "21.02",
+                            "currency": "EUR"
+                        },
+                        "tax": {
+                            "minor": "147",
+                            "decimal": "1.47",
+                            "currency": "EUR"
+                        },
+                        "gross": {
+                            "minor": "2249",
+                            "decimal": "22.49",
+                            "currency": "EUR"
+                        }
+                    },
+                    {
+                        "rate": 2100,
+                        "net": {
+                            "minor": "4683",
+                            "decimal": "46.83",
+                            "currency": "EUR"
+                        },
+                        "tax": {
+                            "minor": "984",
+                            "decimal": "9.84",
+                            "currency": "EUR"
+                        },
+                        "gross": {
+                            "minor": "5667",
+                            "decimal": "56.67",
+                            "currency": "EUR"
+                        }
+                    }
+                ]
+            },
+            "gateway_amount": {
+                "minor": "7406",
+                "decimal": "74.06",
+                "currency": "EUR"
+            }
+        },
+        "stock": {
+            "OAK-CHAIR-2-DEFAULT": {
+                "stock": 0,
+                "reserved": 0,
+                "available": 0
+            },
+            "OAK-CHAIR-DEFAULT": {
+                "stock": 0,
+                "reserved": 0,
+                "available": 0
+            },
+            "STICKER": {
+                "stock": -2,
+                "reserved": 0,
+                "available": -2
+            },
+            "T-SHIRT-DEFAULT": {
+                "stock": 0,
+                "reserved": 0,
+                "available": 0
+            },
+            "TS-M": {
+                "stock": 2,
+                "reserved": 0,
+                "available": 2
+            },
+            "TS-S": {
+                "stock": 7,
+                "reserved": 0,
+                "available": 7
+            }
+        },
+        "credit_balance": 8406,
+        "illegal": "Cannot transition an order from [Refunded] to [Paid]."
+    },
+    "guest": {
+        "order": {
+            "number": "26000002",
+            "status": "New",
+            "currency": "EUR",
+            "price_type": "gross",
+            "customer_type": null,
+            "coupon_code": "SHIPFREE",
+            "discount": {
+                "minor": "0",
+                "decimal": "0.00",
+                "currency": "EUR"
+            },
+            "free_shipping": true,
+            "shipping_cost": {
+                "minor": "990",
+                "decimal": "9.90",
+                "currency": "EUR"
+            },
+            "store_credit_applied": null,
+            "billing_address": "{\"name\":\"Grace Hopper\",\"street\":\"7 Rue de la Paix\",\"city\":\"Paris\",\"postal_code\":\"75002\",\"country_iso\":\"FR\",\"company\":null,\"phone\":null,\"email\":\"grace@example.test\"}",
+            "shipping_address": "{\"name\":\"Grace Hopper\",\"street\":\"7 Rue de la Paix\",\"city\":\"Paris\",\"postal_code\":\"75002\",\"country_iso\":\"FR\",\"company\":null,\"phone\":null,\"email\":\"grace@example.test\"}",
+            "note": null,
+            "in_progress_at": null,
+            "paid_at": null,
+            "fulfilled_at": null,
+            "canceled_at": null,
+            "refunded_at": null,
+            "items": [
+                {
+                    "name": "T-Shirt",
+                    "sku": "TS-M",
+                    "quantity": 2,
+                    "price": {
+                        "minor": "2499",
+                        "decimal": "24.99",
+                        "currency": "EUR"
+                    },
+                    "tax_class": "reduced",
+                    "tax_rate": 700,
+                    "tax_label": "Reduced",
+                    "in_order_shop": true
+                }
+            ],
+            "price": {
+                "subtotal": {
+                    "minor": "4998",
+                    "decimal": "49.98",
+                    "currency": "EUR"
+                },
+                "discount": {
+                    "minor": "0",
+                    "decimal": "0.00",
+                    "currency": "EUR"
+                },
+                "after_discount": {
+                    "minor": "4998",
+                    "decimal": "49.98",
+                    "currency": "EUR"
+                },
+                "net": {
+                    "minor": "4671",
+                    "decimal": "46.71",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "327",
+                    "decimal": "3.27",
+                    "currency": "EUR"
+                },
+                "shipping": {
+                    "minor": "0",
+                    "decimal": "0.00",
+                    "currency": "EUR"
+                },
+                "final": {
+                    "minor": "4998",
+                    "decimal": "49.98",
+                    "currency": "EUR"
+                },
+                "tax_summary": [
+                    {
+                        "rate": 700,
+                        "net": {
+                            "minor": "4671",
+                            "decimal": "46.71",
+                            "currency": "EUR"
+                        },
+                        "tax": {
+                            "minor": "327",
+                            "decimal": "3.27",
+                            "currency": "EUR"
+                        },
+                        "gross": {
+                            "minor": "4998",
+                            "decimal": "49.98",
+                            "currency": "EUR"
+                        }
+                    }
+                ]
+            },
+            "gateway_amount": {
+                "minor": "4998",
+                "decimal": "49.98",
+                "currency": "EUR"
+            }
+        },
+        "stock": {
+            "OAK-CHAIR-2-DEFAULT": {
+                "stock": 0,
+                "reserved": 0,
+                "available": 0
+            },
+            "OAK-CHAIR-DEFAULT": {
+                "stock": 0,
+                "reserved": 0,
+                "available": 0
+            },
+            "STICKER": {
+                "stock": -2,
+                "reserved": 0,
+                "available": -2
+            },
+            "T-SHIRT-DEFAULT": {
+                "stock": 0,
+                "reserved": 0,
+                "available": 0
+            },
+            "TS-M": {
+                "stock": 2,
+                "reserved": 2,
+                "available": 0
+            },
+            "TS-S": {
+                "stock": 7,
+                "reserved": 0,
+                "available": 7
+            }
+        }
+    },
+    "canceled": {
+        "order": {
+            "number": "26000002",
+            "status": "Canceled",
+            "currency": "EUR",
+            "price_type": "gross",
+            "customer_type": null,
+            "coupon_code": "SHIPFREE",
+            "discount": {
+                "minor": "0",
+                "decimal": "0.00",
+                "currency": "EUR"
+            },
+            "free_shipping": true,
+            "shipping_cost": {
+                "minor": "990",
+                "decimal": "9.90",
+                "currency": "EUR"
+            },
+            "store_credit_applied": null,
+            "billing_address": "{\"name\":\"Grace Hopper\",\"street\":\"7 Rue de la Paix\",\"city\":\"Paris\",\"postal_code\":\"75002\",\"country_iso\":\"FR\",\"company\":null,\"phone\":null,\"email\":\"grace@example.test\"}",
+            "shipping_address": "{\"name\":\"Grace Hopper\",\"street\":\"7 Rue de la Paix\",\"city\":\"Paris\",\"postal_code\":\"75002\",\"country_iso\":\"FR\",\"company\":null,\"phone\":null,\"email\":\"grace@example.test\"}",
+            "note": null,
+            "in_progress_at": "2026-03-15 12:00:00",
+            "paid_at": null,
+            "fulfilled_at": null,
+            "canceled_at": "2026-03-15 12:00:00",
+            "refunded_at": null,
+            "items": [
+                {
+                    "name": "T-Shirt",
+                    "sku": "TS-M",
+                    "quantity": 2,
+                    "price": {
+                        "minor": "2499",
+                        "decimal": "24.99",
+                        "currency": "EUR"
+                    },
+                    "tax_class": "reduced",
+                    "tax_rate": 700,
+                    "tax_label": "Reduced",
+                    "in_order_shop": true
+                }
+            ],
+            "price": {
+                "subtotal": {
+                    "minor": "4998",
+                    "decimal": "49.98",
+                    "currency": "EUR"
+                },
+                "discount": {
+                    "minor": "0",
+                    "decimal": "0.00",
+                    "currency": "EUR"
+                },
+                "after_discount": {
+                    "minor": "4998",
+                    "decimal": "49.98",
+                    "currency": "EUR"
+                },
+                "net": {
+                    "minor": "4671",
+                    "decimal": "46.71",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "327",
+                    "decimal": "3.27",
+                    "currency": "EUR"
+                },
+                "shipping": {
+                    "minor": "0",
+                    "decimal": "0.00",
+                    "currency": "EUR"
+                },
+                "final": {
+                    "minor": "4998",
+                    "decimal": "49.98",
+                    "currency": "EUR"
+                },
+                "tax_summary": [
+                    {
+                        "rate": 700,
+                        "net": {
+                            "minor": "4671",
+                            "decimal": "46.71",
+                            "currency": "EUR"
+                        },
+                        "tax": {
+                            "minor": "327",
+                            "decimal": "3.27",
+                            "currency": "EUR"
+                        },
+                        "gross": {
+                            "minor": "4998",
+                            "decimal": "49.98",
+                            "currency": "EUR"
+                        }
+                    }
+                ]
+            },
+            "gateway_amount": {
+                "minor": "4998",
+                "decimal": "49.98",
+                "currency": "EUR"
+            }
+        },
+        "stock": {
+            "OAK-CHAIR-2-DEFAULT": {
+                "stock": 0,
+                "reserved": 0,
+                "available": 0
+            },
+            "OAK-CHAIR-DEFAULT": {
+                "stock": 0,
+                "reserved": 0,
+                "available": 0
+            },
+            "STICKER": {
+                "stock": -2,
+                "reserved": 0,
+                "available": -2
+            },
+            "T-SHIRT-DEFAULT": {
+                "stock": 0,
+                "reserved": 0,
+                "available": 0
+            },
+            "TS-M": {
+                "stock": 2,
+                "reserved": 0,
+                "available": 2
+            },
+            "TS-S": {
+                "stock": 7,
+                "reserved": 0,
+                "available": 7
+            }
+        }
+    },
+    "credit_order": {
+        "order": {
+            "number": "26000003",
+            "status": "New",
+            "currency": "EUR",
+            "price_type": "gross",
+            "customer_type": "customer",
+            "coupon_code": null,
+            "discount": null,
+            "free_shipping": false,
+            "shipping_cost": {
+                "minor": "250",
+                "decimal": "2.50",
+                "currency": "EUR"
+            },
+            "store_credit_applied": {
+                "minor": "300",
+                "decimal": "3.00",
+                "currency": "EUR"
+            },
+            "billing_address": null,
+            "shipping_address": "{\"name\":\"Grace Hopper\",\"street\":\"7 Rue de la Paix\",\"city\":\"Paris\",\"postal_code\":\"75002\",\"country_iso\":\"FR\",\"company\":null,\"phone\":null,\"email\":\"grace@example.test\"}",
+            "note": null,
+            "in_progress_at": null,
+            "paid_at": null,
+            "fulfilled_at": null,
+            "canceled_at": null,
+            "refunded_at": null,
+            "items": [
+                {
+                    "name": "Sticker",
+                    "sku": "STICKER",
+                    "quantity": 3,
+                    "price": {
+                        "minor": "150",
+                        "decimal": "1.50",
+                        "currency": "EUR"
+                    },
+                    "tax_class": "standard",
+                    "tax_rate": 2000,
+                    "tax_label": "Standard VAT",
+                    "in_order_shop": true
+                }
+            ],
+            "price": {
+                "subtotal": {
+                    "minor": "450",
+                    "decimal": "4.50",
+                    "currency": "EUR"
+                },
+                "discount": {
+                    "minor": "0",
+                    "decimal": "0.00",
+                    "currency": "EUR"
+                },
+                "after_discount": {
+                    "minor": "450",
+                    "decimal": "4.50",
+                    "currency": "EUR"
+                },
+                "net": {
+                    "minor": "375",
+                    "decimal": "3.75",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "75",
+                    "decimal": "0.75",
+                    "currency": "EUR"
+                },
+                "shipping": {
+                    "minor": "250",
+                    "decimal": "2.50",
+                    "currency": "EUR"
+                },
+                "final": {
+                    "minor": "700",
+                    "decimal": "7.00",
+                    "currency": "EUR"
+                },
+                "tax_summary": [
+                    {
+                        "rate": 2000,
+                        "net": {
+                            "minor": "375",
+                            "decimal": "3.75",
+                            "currency": "EUR"
+                        },
+                        "tax": {
+                            "minor": "75",
+                            "decimal": "0.75",
+                            "currency": "EUR"
+                        },
+                        "gross": {
+                            "minor": "450",
+                            "decimal": "4.50",
+                            "currency": "EUR"
+                        }
+                    }
+                ]
+            },
+            "gateway_amount": {
+                "minor": "400",
+                "decimal": "4.00",
+                "currency": "EUR"
+            }
+        },
+        "remaining": {
+            "minor": "400",
+            "decimal": "4.00",
+            "currency": "EUR"
+        },
+        "credit_balance": 8606
+    },
+    "credit_order_canceled": {
+        "order": {
+            "number": "26000003",
+            "status": "Canceled",
+            "currency": "EUR",
+            "price_type": "gross",
+            "customer_type": "customer",
+            "coupon_code": null,
+            "discount": null,
+            "free_shipping": false,
+            "shipping_cost": {
+                "minor": "250",
+                "decimal": "2.50",
+                "currency": "EUR"
+            },
+            "store_credit_applied": null,
+            "billing_address": null,
+            "shipping_address": "{\"name\":\"Grace Hopper\",\"street\":\"7 Rue de la Paix\",\"city\":\"Paris\",\"postal_code\":\"75002\",\"country_iso\":\"FR\",\"company\":null,\"phone\":null,\"email\":\"grace@example.test\"}",
+            "note": null,
+            "in_progress_at": null,
+            "paid_at": null,
+            "fulfilled_at": null,
+            "canceled_at": "2026-03-15 12:00:00",
+            "refunded_at": null,
+            "items": [
+                {
+                    "name": "Sticker",
+                    "sku": "STICKER",
+                    "quantity": 3,
+                    "price": {
+                        "minor": "150",
+                        "decimal": "1.50",
+                        "currency": "EUR"
+                    },
+                    "tax_class": "standard",
+                    "tax_rate": 2000,
+                    "tax_label": "Standard VAT",
+                    "in_order_shop": true
+                }
+            ],
+            "price": {
+                "subtotal": {
+                    "minor": "450",
+                    "decimal": "4.50",
+                    "currency": "EUR"
+                },
+                "discount": {
+                    "minor": "0",
+                    "decimal": "0.00",
+                    "currency": "EUR"
+                },
+                "after_discount": {
+                    "minor": "450",
+                    "decimal": "4.50",
+                    "currency": "EUR"
+                },
+                "net": {
+                    "minor": "375",
+                    "decimal": "3.75",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "75",
+                    "decimal": "0.75",
+                    "currency": "EUR"
+                },
+                "shipping": {
+                    "minor": "250",
+                    "decimal": "2.50",
+                    "currency": "EUR"
+                },
+                "final": {
+                    "minor": "700",
+                    "decimal": "7.00",
+                    "currency": "EUR"
+                },
+                "tax_summary": [
+                    {
+                        "rate": 2000,
+                        "net": {
+                            "minor": "375",
+                            "decimal": "3.75",
+                            "currency": "EUR"
+                        },
+                        "tax": {
+                            "minor": "75",
+                            "decimal": "0.75",
+                            "currency": "EUR"
+                        },
+                        "gross": {
+                            "minor": "450",
+                            "decimal": "4.50",
+                            "currency": "EUR"
+                        }
+                    }
+                ]
+            },
+            "gateway_amount": {
+                "minor": "700",
+                "decimal": "7.00",
+                "currency": "EUR"
+            }
+        },
+        "credit_balance": 8906
+    },
+    "inventory": {
+        "stock": {
+            "OAK-CHAIR-2-DEFAULT": {
+                "stock": 0,
+                "reserved": 0,
+                "available": 0
+            },
+            "OAK-CHAIR-DEFAULT": {
+                "stock": 0,
+                "reserved": 0,
+                "available": 0
+            },
+            "STICKER": {
+                "stock": -2,
+                "reserved": 0,
+                "available": -2
+            },
+            "T-SHIRT-DEFAULT": {
+                "stock": 0,
+                "reserved": 0,
+                "available": 0
+            },
+            "TS-M": {
+                "stock": 1,
+                "reserved": 0,
+                "available": 1
+            },
+            "TS-S": {
+                "stock": 12,
+                "reserved": 0,
+                "available": 12
+            }
+        },
+        "ledger": [
+            {
+                "sku": "TS-S",
+                "quantity": 3,
+                "reason": "Reserved",
+                "reference_type": "order",
+                "note": null
+            },
+            {
+                "sku": "TS-M",
+                "quantity": 1,
+                "reason": "Reserved",
+                "reference_type": "order",
+                "note": null
+            },
+            {
+                "sku": "STICKER",
+                "quantity": 2,
+                "reason": "Reserved",
+                "reference_type": "order",
+                "note": null
+            },
+            {
+                "sku": "TS-S",
+                "quantity": -3,
+                "reason": "Released",
+                "reference_type": "order",
+                "note": null
+            },
+            {
+                "sku": "TS-S",
+                "quantity": -3,
+                "reason": "Sold",
+                "reference_type": "order",
+                "note": null
+            },
+            {
+                "sku": "TS-M",
+                "quantity": -1,
+                "reason": "Released",
+                "reference_type": "order",
+                "note": null
+            },
+            {
+                "sku": "TS-M",
+                "quantity": -1,
+                "reason": "Sold",
+                "reference_type": "order",
+                "note": null
+            },
+            {
+                "sku": "STICKER",
+                "quantity": -2,
+                "reason": "Released",
+                "reference_type": "order",
+                "note": null
+            },
+            {
+                "sku": "STICKER",
+                "quantity": -2,
+                "reason": "Sold",
+                "reference_type": "order",
+                "note": null
+            },
+            {
+                "sku": "TS-M",
+                "quantity": 2,
+                "reason": "Reserved",
+                "reference_type": "order",
+                "note": null
+            },
+            {
+                "sku": "TS-M",
+                "quantity": -2,
+                "reason": "Released",
+                "reference_type": "order",
+                "note": null
+            },
+            {
+                "sku": "STICKER",
+                "quantity": 3,
+                "reason": "Reserved",
+                "reference_type": "order",
+                "note": null
+            },
+            {
+                "sku": "STICKER",
+                "quantity": -3,
+                "reason": "Released",
+                "reference_type": "order",
+                "note": null
+            },
+            {
+                "sku": "TS-S",
+                "quantity": 5,
+                "reason": "Received",
+                "reference_type": null,
+                "note": "PO-1"
+            },
+            {
+                "sku": "TS-M",
+                "quantity": 1,
+                "reason": "Returned",
+                "reference_type": "order",
+                "note": "RMA-1"
+            },
+            {
+                "sku": "TS-M",
+                "quantity": -2,
+                "reason": "Manual",
+                "reference_type": null,
+                "note": "Shrinkage"
+            }
+        ],
+        "available": 12,
+        "in_stock_99": false,
+        "untracked_in_stock": true
+    },
+    "verified": {
+        "shirt": true,
+        "outlet_chair": false
+    },
+    "errors": {
+        "foreign_line": "Cart line [{line}] does not belong to cart [{cart}].",
+        "empty_cart": "Cart [{cart}] is empty: there is nothing to check out.",
+        "currency_mismatch": "Cannot combine [EUR] (exponent 2) with [USD] (exponent 2); convert explicitly first.",
+        "quantity_zero": "A quantity must be at least 1, got 0.",
+        "quantity_too_large": "A quantity must be at most 32767, got 40000.",
+        "quantity_negative_update": "A quantity must be at least 1, got -1.",
+        "oversell": "Insufficient stock for variant [TS-M]: requested 50, available 1.",
+        "zero_delta": "A Manual stock adjustment must change the stock, got 0.",
+        "wrong_sign": "A Received stock adjustment must be positive (it adds stock), got -1.",
+        "wrong_sign_sold": "A Sold stock adjustment must be negative (it removes stock), got 3.",
+        "not_on_order": "Variant [STICKER] is not on order [26000002].",
+        "negative_shipping": "A shipping cost cannot be negative, got -0.50 EUR.",
+        "oversell_checkout": "Insufficient stock for variant [TS-M]: requested 30, available 1."
+    },
+    "events": [
+        {
+            "event": "StockAdjusted",
+            "sku": "TS-S",
+            "quantity": 3,
+            "reason": "Reserved"
+        },
+        {
+            "event": "StockAdjusted",
+            "sku": "TS-M",
+            "quantity": 1,
+            "reason": "Reserved"
+        },
+        {
+            "event": "StockRanLow",
+            "sku": "TS-M",
+            "threshold": 2
+        },
+        {
+            "event": "StockAdjusted",
+            "sku": "STICKER",
+            "quantity": 2,
+            "reason": "Reserved"
+        },
+        {
+            "event": "OrderPlaced",
+            "number": "26000001",
+            "final": {
+                "minor": "8406",
+                "decimal": "84.06",
+                "currency": "EUR"
+            }
+        },
+        {
+            "event": "OrderStatusChanged",
+            "number": "26000001",
+            "from": "New",
+            "to": "InProgress"
+        },
+        {
+            "event": "OrderStatusChanged",
+            "number": "26000001",
+            "from": "InProgress",
+            "to": "Paid"
+        },
+        {
+            "event": "OrderPaid",
+            "number": "26000001"
+        },
+        {
+            "event": "StockAdjusted",
+            "sku": "TS-S",
+            "quantity": -3,
+            "reason": "Released"
+        },
+        {
+            "event": "StockAdjusted",
+            "sku": "TS-S",
+            "quantity": -3,
+            "reason": "Sold"
+        },
+        {
+            "event": "StockAdjusted",
+            "sku": "TS-M",
+            "quantity": -1,
+            "reason": "Released"
+        },
+        {
+            "event": "StockAdjusted",
+            "sku": "TS-M",
+            "quantity": -1,
+            "reason": "Sold"
+        },
+        {
+            "event": "StockRanLow",
+            "sku": "TS-M",
+            "threshold": 2
+        },
+        {
+            "event": "StockAdjusted",
+            "sku": "STICKER",
+            "quantity": -2,
+            "reason": "Released"
+        },
+        {
+            "event": "StockAdjusted",
+            "sku": "STICKER",
+            "quantity": -2,
+            "reason": "Sold"
+        },
+        {
+            "event": "OrderStatusChanged",
+            "number": "26000001",
+            "from": "Paid",
+            "to": "Fulfilled"
+        },
+        {
+            "event": "OrderFulfilled",
+            "number": "26000001"
+        },
+        {
+            "event": "OrderStatusChanged",
+            "number": "26000001",
+            "from": "Fulfilled",
+            "to": "Refunded"
+        },
+        {
+            "event": "OrderRefunded",
+            "number": "26000001"
+        },
+        {
+            "event": "StockAdjusted",
+            "sku": "TS-M",
+            "quantity": 2,
+            "reason": "Reserved"
+        },
+        {
+            "event": "OrderPlaced",
+            "number": "26000002",
+            "final": {
+                "minor": "4998",
+                "decimal": "49.98",
+                "currency": "EUR"
+            }
+        },
+        {
+            "event": "OrderStatusChanged",
+            "number": "26000002",
+            "from": "New",
+            "to": "InProgress"
+        },
+        {
+            "event": "StockAdjusted",
+            "sku": "TS-M",
+            "quantity": -2,
+            "reason": "Released"
+        },
+        {
+            "event": "OrderStatusChanged",
+            "number": "26000002",
+            "from": "InProgress",
+            "to": "Canceled"
+        },
+        {
+            "event": "OrderCanceled",
+            "number": "26000002"
+        },
+        {
+            "event": "StockAdjusted",
+            "sku": "STICKER",
+            "quantity": 3,
+            "reason": "Reserved"
+        },
+        {
+            "event": "OrderPlaced",
+            "number": "26000003",
+            "final": {
+                "minor": "700",
+                "decimal": "7.00",
+                "currency": "EUR"
+            }
+        },
+        {
+            "event": "StockAdjusted",
+            "sku": "STICKER",
+            "quantity": -3,
+            "reason": "Released"
+        },
+        {
+            "event": "OrderStatusChanged",
+            "number": "26000003",
+            "from": "New",
+            "to": "Canceled"
+        },
+        {
+            "event": "OrderCanceled",
+            "number": "26000003"
+        },
+        {
+            "event": "StockAdjusted",
+            "sku": "TS-S",
+            "quantity": 5,
+            "reason": "Received"
+        },
+        {
+            "event": "StockAdjusted",
+            "sku": "TS-M",
+            "quantity": 1,
+            "reason": "Returned"
+        },
+        {
+            "event": "StockAdjusted",
+            "sku": "TS-M",
+            "quantity": -2,
+            "reason": "Manual"
+        },
+        {
+            "event": "StockRanLow",
+            "sku": "TS-M",
+            "threshold": 2
+        }
+    ],
+    "numbers": [
+        "26000001",
+        "26000002",
+        "26000003"
+    ]
+}

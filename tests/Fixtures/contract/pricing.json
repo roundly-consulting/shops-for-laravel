@@ -1,0 +1,1322 @@
+{
+    "gross_single_20": {
+        "subtotal": {
+            "minor": "120",
+            "decimal": "1.20",
+            "currency": "EUR"
+        },
+        "discount": {
+            "minor": "0",
+            "decimal": "0.00",
+            "currency": "EUR"
+        },
+        "after_discount": {
+            "minor": "120",
+            "decimal": "1.20",
+            "currency": "EUR"
+        },
+        "net": {
+            "minor": "100",
+            "decimal": "1.00",
+            "currency": "EUR"
+        },
+        "tax": {
+            "minor": "20",
+            "decimal": "0.20",
+            "currency": "EUR"
+        },
+        "shipping": {
+            "minor": "0",
+            "decimal": "0.00",
+            "currency": "EUR"
+        },
+        "final": {
+            "minor": "120",
+            "decimal": "1.20",
+            "currency": "EUR"
+        },
+        "tax_summary": [
+            {
+                "rate": 2000,
+                "net": {
+                    "minor": "100",
+                    "decimal": "1.00",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "20",
+                    "decimal": "0.20",
+                    "currency": "EUR"
+                },
+                "gross": {
+                    "minor": "120",
+                    "decimal": "1.20",
+                    "currency": "EUR"
+                }
+            }
+        ]
+    },
+    "net_single_20_shipping": {
+        "subtotal": {
+            "minor": "1000",
+            "decimal": "10.00",
+            "currency": "EUR"
+        },
+        "discount": {
+            "minor": "0",
+            "decimal": "0.00",
+            "currency": "EUR"
+        },
+        "after_discount": {
+            "minor": "1000",
+            "decimal": "10.00",
+            "currency": "EUR"
+        },
+        "net": {
+            "minor": "1000",
+            "decimal": "10.00",
+            "currency": "EUR"
+        },
+        "tax": {
+            "minor": "200",
+            "decimal": "2.00",
+            "currency": "EUR"
+        },
+        "shipping": {
+            "minor": "500",
+            "decimal": "5.00",
+            "currency": "EUR"
+        },
+        "final": {
+            "minor": "1700",
+            "decimal": "17.00",
+            "currency": "EUR"
+        },
+        "tax_summary": [
+            {
+                "rate": 2000,
+                "net": {
+                    "minor": "1000",
+                    "decimal": "10.00",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "200",
+                    "decimal": "2.00",
+                    "currency": "EUR"
+                },
+                "gross": {
+                    "minor": "1200",
+                    "decimal": "12.00",
+                    "currency": "EUR"
+                }
+            }
+        ]
+    },
+    "quantity": {
+        "subtotal": {
+            "minor": "398",
+            "decimal": "3.98",
+            "currency": "EUR"
+        },
+        "discount": {
+            "minor": "0",
+            "decimal": "0.00",
+            "currency": "EUR"
+        },
+        "after_discount": {
+            "minor": "398",
+            "decimal": "3.98",
+            "currency": "EUR"
+        },
+        "net": {
+            "minor": "398",
+            "decimal": "3.98",
+            "currency": "EUR"
+        },
+        "tax": {
+            "minor": "80",
+            "decimal": "0.80",
+            "currency": "EUR"
+        },
+        "shipping": {
+            "minor": "0",
+            "decimal": "0.00",
+            "currency": "EUR"
+        },
+        "final": {
+            "minor": "478",
+            "decimal": "4.78",
+            "currency": "EUR"
+        },
+        "tax_summary": [
+            {
+                "rate": 2000,
+                "net": {
+                    "minor": "398",
+                    "decimal": "3.98",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "80",
+                    "decimal": "0.80",
+                    "currency": "EUR"
+                },
+                "gross": {
+                    "minor": "478",
+                    "decimal": "4.78",
+                    "currency": "EUR"
+                }
+            }
+        ]
+    },
+    "mixed_classes_net": {
+        "subtotal": {
+            "minor": "3000",
+            "decimal": "30.00",
+            "currency": "EUR"
+        },
+        "discount": {
+            "minor": "0",
+            "decimal": "0.00",
+            "currency": "EUR"
+        },
+        "after_discount": {
+            "minor": "3000",
+            "decimal": "30.00",
+            "currency": "EUR"
+        },
+        "net": {
+            "minor": "3000",
+            "decimal": "30.00",
+            "currency": "EUR"
+        },
+        "tax": {
+            "minor": "300",
+            "decimal": "3.00",
+            "currency": "EUR"
+        },
+        "shipping": {
+            "minor": "0",
+            "decimal": "0.00",
+            "currency": "EUR"
+        },
+        "final": {
+            "minor": "3300",
+            "decimal": "33.00",
+            "currency": "EUR"
+        },
+        "tax_summary": [
+            {
+                "rate": 0,
+                "net": {
+                    "minor": "1000",
+                    "decimal": "10.00",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "0",
+                    "decimal": "0.00",
+                    "currency": "EUR"
+                },
+                "gross": {
+                    "minor": "1000",
+                    "decimal": "10.00",
+                    "currency": "EUR"
+                }
+            },
+            {
+                "rate": 1000,
+                "net": {
+                    "minor": "1000",
+                    "decimal": "10.00",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "100",
+                    "decimal": "1.00",
+                    "currency": "EUR"
+                },
+                "gross": {
+                    "minor": "1100",
+                    "decimal": "11.00",
+                    "currency": "EUR"
+                }
+            },
+            {
+                "rate": 2000,
+                "net": {
+                    "minor": "1000",
+                    "decimal": "10.00",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "200",
+                    "decimal": "2.00",
+                    "currency": "EUR"
+                },
+                "gross": {
+                    "minor": "1200",
+                    "decimal": "12.00",
+                    "currency": "EUR"
+                }
+            }
+        ]
+    },
+    "mixed_classes_gross": {
+        "subtotal": {
+            "minor": "9596",
+            "decimal": "95.96",
+            "currency": "EUR"
+        },
+        "discount": {
+            "minor": "0",
+            "decimal": "0.00",
+            "currency": "EUR"
+        },
+        "after_discount": {
+            "minor": "9596",
+            "decimal": "95.96",
+            "currency": "EUR"
+        },
+        "net": {
+            "minor": "8370",
+            "decimal": "83.70",
+            "currency": "EUR"
+        },
+        "tax": {
+            "minor": "1226",
+            "decimal": "12.26",
+            "currency": "EUR"
+        },
+        "shipping": {
+            "minor": "490",
+            "decimal": "4.90",
+            "currency": "EUR"
+        },
+        "final": {
+            "minor": "10086",
+            "decimal": "100.86",
+            "currency": "EUR"
+        },
+        "tax_summary": [
+            {
+                "rate": 0,
+                "net": {
+                    "minor": "1100",
+                    "decimal": "11.00",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "0",
+                    "decimal": "0.00",
+                    "currency": "EUR"
+                },
+                "gross": {
+                    "minor": "1100",
+                    "decimal": "11.00",
+                    "currency": "EUR"
+                }
+            },
+            {
+                "rate": 1000,
+                "net": {
+                    "minor": "2272",
+                    "decimal": "22.72",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "227",
+                    "decimal": "2.27",
+                    "currency": "EUR"
+                },
+                "gross": {
+                    "minor": "2499",
+                    "decimal": "24.99",
+                    "currency": "EUR"
+                }
+            },
+            {
+                "rate": 2000,
+                "net": {
+                    "minor": "4998",
+                    "decimal": "49.98",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "999",
+                    "decimal": "9.99",
+                    "currency": "EUR"
+                },
+                "gross": {
+                    "minor": "5997",
+                    "decimal": "59.97",
+                    "currency": "EUR"
+                }
+            }
+        ]
+    },
+    "odd_rate_gross": {
+        "subtotal": {
+            "minor": "999",
+            "decimal": "9.99",
+            "currency": "EUR"
+        },
+        "discount": {
+            "minor": "0",
+            "decimal": "0.00",
+            "currency": "EUR"
+        },
+        "after_discount": {
+            "minor": "999",
+            "decimal": "9.99",
+            "currency": "EUR"
+        },
+        "net": {
+            "minor": "921",
+            "decimal": "9.21",
+            "currency": "EUR"
+        },
+        "tax": {
+            "minor": "78",
+            "decimal": "0.78",
+            "currency": "EUR"
+        },
+        "shipping": {
+            "minor": "0",
+            "decimal": "0.00",
+            "currency": "EUR"
+        },
+        "final": {
+            "minor": "999",
+            "decimal": "9.99",
+            "currency": "EUR"
+        },
+        "tax_summary": [
+            {
+                "rate": 850,
+                "net": {
+                    "minor": "921",
+                    "decimal": "9.21",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "78",
+                    "decimal": "0.78",
+                    "currency": "EUR"
+                },
+                "gross": {
+                    "minor": "999",
+                    "decimal": "9.99",
+                    "currency": "EUR"
+                }
+            }
+        ]
+    },
+    "odd_rate_net": {
+        "subtotal": {
+            "minor": "999",
+            "decimal": "9.99",
+            "currency": "EUR"
+        },
+        "discount": {
+            "minor": "0",
+            "decimal": "0.00",
+            "currency": "EUR"
+        },
+        "after_discount": {
+            "minor": "999",
+            "decimal": "9.99",
+            "currency": "EUR"
+        },
+        "net": {
+            "minor": "999",
+            "decimal": "9.99",
+            "currency": "EUR"
+        },
+        "tax": {
+            "minor": "85",
+            "decimal": "0.85",
+            "currency": "EUR"
+        },
+        "shipping": {
+            "minor": "0",
+            "decimal": "0.00",
+            "currency": "EUR"
+        },
+        "final": {
+            "minor": "1084",
+            "decimal": "10.84",
+            "currency": "EUR"
+        },
+        "tax_summary": [
+            {
+                "rate": 850,
+                "net": {
+                    "minor": "999",
+                    "decimal": "9.99",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "85",
+                    "decimal": "0.85",
+                    "currency": "EUR"
+                },
+                "gross": {
+                    "minor": "1084",
+                    "decimal": "10.84",
+                    "currency": "EUR"
+                }
+            }
+        ]
+    },
+    "fractional_rates": {
+        "subtotal": {
+            "minor": "2007",
+            "decimal": "20.07",
+            "currency": "EUR"
+        },
+        "discount": {
+            "minor": "0",
+            "decimal": "0.00",
+            "currency": "EUR"
+        },
+        "after_discount": {
+            "minor": "2007",
+            "decimal": "20.07",
+            "currency": "EUR"
+        },
+        "net": {
+            "minor": "1792",
+            "decimal": "17.92",
+            "currency": "EUR"
+        },
+        "tax": {
+            "minor": "215",
+            "decimal": "2.15",
+            "currency": "EUR"
+        },
+        "shipping": {
+            "minor": "0",
+            "decimal": "0.00",
+            "currency": "EUR"
+        },
+        "final": {
+            "minor": "2007",
+            "decimal": "20.07",
+            "currency": "EUR"
+        },
+        "tax_summary": [
+            {
+                "rate": 550,
+                "net": {
+                    "minor": "947",
+                    "decimal": "9.47",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "52",
+                    "decimal": "0.52",
+                    "currency": "EUR"
+                },
+                "gross": {
+                    "minor": "999",
+                    "decimal": "9.99",
+                    "currency": "EUR"
+                }
+            },
+            {
+                "rate": 1925,
+                "net": {
+                    "minor": "839",
+                    "decimal": "8.39",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "162",
+                    "decimal": "1.62",
+                    "currency": "EUR"
+                },
+                "gross": {
+                    "minor": "1001",
+                    "decimal": "10.01",
+                    "currency": "EUR"
+                }
+            },
+            {
+                "rate": 2100,
+                "net": {
+                    "minor": "6",
+                    "decimal": "0.06",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "1",
+                    "decimal": "0.01",
+                    "currency": "EUR"
+                },
+                "gross": {
+                    "minor": "7",
+                    "decimal": "0.07",
+                    "currency": "EUR"
+                }
+            }
+        ]
+    },
+    "discount_spread_gross": {
+        "subtotal": {
+            "minor": "1833",
+            "decimal": "18.33",
+            "currency": "EUR"
+        },
+        "discount": {
+            "minor": "250",
+            "decimal": "2.50",
+            "currency": "EUR"
+        },
+        "after_discount": {
+            "minor": "1583",
+            "decimal": "15.83",
+            "currency": "EUR"
+        },
+        "net": {
+            "minor": "1400",
+            "decimal": "14.00",
+            "currency": "EUR"
+        },
+        "tax": {
+            "minor": "183",
+            "decimal": "1.83",
+            "currency": "EUR"
+        },
+        "shipping": {
+            "minor": "0",
+            "decimal": "0.00",
+            "currency": "EUR"
+        },
+        "final": {
+            "minor": "1583",
+            "decimal": "15.83",
+            "currency": "EUR"
+        },
+        "tax_summary": [
+            {
+                "rate": 0,
+                "net": {
+                    "minor": "287",
+                    "decimal": "2.87",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "0",
+                    "decimal": "0.00",
+                    "currency": "EUR"
+                },
+                "gross": {
+                    "minor": "287",
+                    "decimal": "2.87",
+                    "currency": "EUR"
+                }
+            },
+            {
+                "rate": 1000,
+                "net": {
+                    "minor": "393",
+                    "decimal": "3.93",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "39",
+                    "decimal": "0.39",
+                    "currency": "EUR"
+                },
+                "gross": {
+                    "minor": "432",
+                    "decimal": "4.32",
+                    "currency": "EUR"
+                }
+            },
+            {
+                "rate": 2000,
+                "net": {
+                    "minor": "720",
+                    "decimal": "7.20",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "144",
+                    "decimal": "1.44",
+                    "currency": "EUR"
+                },
+                "gross": {
+                    "minor": "864",
+                    "decimal": "8.64",
+                    "currency": "EUR"
+                }
+            }
+        ]
+    },
+    "discount_spread_net": {
+        "subtotal": {
+            "minor": "1833",
+            "decimal": "18.33",
+            "currency": "EUR"
+        },
+        "discount": {
+            "minor": "250",
+            "decimal": "2.50",
+            "currency": "EUR"
+        },
+        "after_discount": {
+            "minor": "1583",
+            "decimal": "15.83",
+            "currency": "EUR"
+        },
+        "net": {
+            "minor": "1583",
+            "decimal": "15.83",
+            "currency": "EUR"
+        },
+        "tax": {
+            "minor": "216",
+            "decimal": "2.16",
+            "currency": "EUR"
+        },
+        "shipping": {
+            "minor": "300",
+            "decimal": "3.00",
+            "currency": "EUR"
+        },
+        "final": {
+            "minor": "2099",
+            "decimal": "20.99",
+            "currency": "EUR"
+        },
+        "tax_summary": [
+            {
+                "rate": 0,
+                "net": {
+                    "minor": "287",
+                    "decimal": "2.87",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "0",
+                    "decimal": "0.00",
+                    "currency": "EUR"
+                },
+                "gross": {
+                    "minor": "287",
+                    "decimal": "2.87",
+                    "currency": "EUR"
+                }
+            },
+            {
+                "rate": 1000,
+                "net": {
+                    "minor": "432",
+                    "decimal": "4.32",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "43",
+                    "decimal": "0.43",
+                    "currency": "EUR"
+                },
+                "gross": {
+                    "minor": "475",
+                    "decimal": "4.75",
+                    "currency": "EUR"
+                }
+            },
+            {
+                "rate": 2000,
+                "net": {
+                    "minor": "864",
+                    "decimal": "8.64",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "173",
+                    "decimal": "1.73",
+                    "currency": "EUR"
+                },
+                "gross": {
+                    "minor": "1037",
+                    "decimal": "10.37",
+                    "currency": "EUR"
+                }
+            }
+        ]
+    },
+    "discount_capped": {
+        "subtotal": {
+            "minor": "300",
+            "decimal": "3.00",
+            "currency": "EUR"
+        },
+        "discount": {
+            "minor": "300",
+            "decimal": "3.00",
+            "currency": "EUR"
+        },
+        "after_discount": {
+            "minor": "0",
+            "decimal": "0.00",
+            "currency": "EUR"
+        },
+        "net": {
+            "minor": "0",
+            "decimal": "0.00",
+            "currency": "EUR"
+        },
+        "tax": {
+            "minor": "0",
+            "decimal": "0.00",
+            "currency": "EUR"
+        },
+        "shipping": {
+            "minor": "0",
+            "decimal": "0.00",
+            "currency": "EUR"
+        },
+        "final": {
+            "minor": "0",
+            "decimal": "0.00",
+            "currency": "EUR"
+        },
+        "tax_summary": [
+            {
+                "rate": 2000,
+                "net": {
+                    "minor": "0",
+                    "decimal": "0.00",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "0",
+                    "decimal": "0.00",
+                    "currency": "EUR"
+                },
+                "gross": {
+                    "minor": "0",
+                    "decimal": "0.00",
+                    "currency": "EUR"
+                }
+            }
+        ]
+    },
+    "discount_zero": {
+        "subtotal": {
+            "minor": "300",
+            "decimal": "3.00",
+            "currency": "EUR"
+        },
+        "discount": {
+            "minor": "0",
+            "decimal": "0.00",
+            "currency": "EUR"
+        },
+        "after_discount": {
+            "minor": "300",
+            "decimal": "3.00",
+            "currency": "EUR"
+        },
+        "net": {
+            "minor": "250",
+            "decimal": "2.50",
+            "currency": "EUR"
+        },
+        "tax": {
+            "minor": "50",
+            "decimal": "0.50",
+            "currency": "EUR"
+        },
+        "shipping": {
+            "minor": "0",
+            "decimal": "0.00",
+            "currency": "EUR"
+        },
+        "final": {
+            "minor": "300",
+            "decimal": "3.00",
+            "currency": "EUR"
+        },
+        "tax_summary": [
+            {
+                "rate": 2000,
+                "net": {
+                    "minor": "250",
+                    "decimal": "2.50",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "50",
+                    "decimal": "0.50",
+                    "currency": "EUR"
+                },
+                "gross": {
+                    "minor": "300",
+                    "decimal": "3.00",
+                    "currency": "EUR"
+                }
+            }
+        ]
+    },
+    "free_shipping": {
+        "subtotal": {
+            "minor": "1000",
+            "decimal": "10.00",
+            "currency": "EUR"
+        },
+        "discount": {
+            "minor": "0",
+            "decimal": "0.00",
+            "currency": "EUR"
+        },
+        "after_discount": {
+            "minor": "1000",
+            "decimal": "10.00",
+            "currency": "EUR"
+        },
+        "net": {
+            "minor": "1000",
+            "decimal": "10.00",
+            "currency": "EUR"
+        },
+        "tax": {
+            "minor": "200",
+            "decimal": "2.00",
+            "currency": "EUR"
+        },
+        "shipping": {
+            "minor": "0",
+            "decimal": "0.00",
+            "currency": "EUR"
+        },
+        "final": {
+            "minor": "1200",
+            "decimal": "12.00",
+            "currency": "EUR"
+        },
+        "tax_summary": [
+            {
+                "rate": 2000,
+                "net": {
+                    "minor": "1000",
+                    "decimal": "10.00",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "200",
+                    "decimal": "2.00",
+                    "currency": "EUR"
+                },
+                "gross": {
+                    "minor": "1200",
+                    "decimal": "12.00",
+                    "currency": "EUR"
+                }
+            }
+        ]
+    },
+    "yen": {
+        "subtotal": {
+            "minor": "2567",
+            "decimal": "2567",
+            "currency": "JPY"
+        },
+        "discount": {
+            "minor": "111",
+            "decimal": "111",
+            "currency": "JPY"
+        },
+        "after_discount": {
+            "minor": "2456",
+            "decimal": "2456",
+            "currency": "JPY"
+        },
+        "net": {
+            "minor": "2234",
+            "decimal": "2234",
+            "currency": "JPY"
+        },
+        "tax": {
+            "minor": "222",
+            "decimal": "222",
+            "currency": "JPY"
+        },
+        "shipping": {
+            "minor": "0",
+            "decimal": "0",
+            "currency": "JPY"
+        },
+        "final": {
+            "minor": "2456",
+            "decimal": "2456",
+            "currency": "JPY"
+        },
+        "tax_summary": [
+            {
+                "rate": 800,
+                "net": {
+                    "minor": "88",
+                    "decimal": "88",
+                    "currency": "JPY"
+                },
+                "tax": {
+                    "minor": "7",
+                    "decimal": "7",
+                    "currency": "JPY"
+                },
+                "gross": {
+                    "minor": "95",
+                    "decimal": "95",
+                    "currency": "JPY"
+                }
+            },
+            {
+                "rate": 1000,
+                "net": {
+                    "minor": "2146",
+                    "decimal": "2146",
+                    "currency": "JPY"
+                },
+                "tax": {
+                    "minor": "215",
+                    "decimal": "215",
+                    "currency": "JPY"
+                },
+                "gross": {
+                    "minor": "2361",
+                    "decimal": "2361",
+                    "currency": "JPY"
+                }
+            }
+        ]
+    },
+    "dinar": {
+        "subtotal": {
+            "minor": "16349",
+            "decimal": "16.349",
+            "currency": "KWD"
+        },
+        "discount": {
+            "minor": "2001",
+            "decimal": "2.001",
+            "currency": "KWD"
+        },
+        "after_discount": {
+            "minor": "14348",
+            "decimal": "14.348",
+            "currency": "KWD"
+        },
+        "net": {
+            "minor": "14348",
+            "decimal": "14.348",
+            "currency": "KWD"
+        },
+        "tax": {
+            "minor": "1069",
+            "decimal": "1.069",
+            "currency": "KWD"
+        },
+        "shipping": {
+            "minor": "0",
+            "decimal": "0.000",
+            "currency": "KWD"
+        },
+        "final": {
+            "minor": "15417",
+            "decimal": "15.417",
+            "currency": "KWD"
+        },
+        "tax_summary": [
+            {
+                "rate": 500,
+                "net": {
+                    "minor": "10834",
+                    "decimal": "10.834",
+                    "currency": "KWD"
+                },
+                "tax": {
+                    "minor": "542",
+                    "decimal": "0.542",
+                    "currency": "KWD"
+                },
+                "gross": {
+                    "minor": "11376",
+                    "decimal": "11.376",
+                    "currency": "KWD"
+                }
+            },
+            {
+                "rate": 1500,
+                "net": {
+                    "minor": "3514",
+                    "decimal": "3.514",
+                    "currency": "KWD"
+                },
+                "tax": {
+                    "minor": "527",
+                    "decimal": "0.527",
+                    "currency": "KWD"
+                },
+                "gross": {
+                    "minor": "4041",
+                    "decimal": "4.041",
+                    "currency": "KWD"
+                }
+            }
+        ]
+    },
+    "empty": {
+        "subtotal": {
+            "minor": "0",
+            "decimal": "0.00",
+            "currency": "USD"
+        },
+        "discount": {
+            "minor": "0",
+            "decimal": "0.00",
+            "currency": "USD"
+        },
+        "after_discount": {
+            "minor": "0",
+            "decimal": "0.00",
+            "currency": "USD"
+        },
+        "net": {
+            "minor": "0",
+            "decimal": "0.00",
+            "currency": "USD"
+        },
+        "tax": {
+            "minor": "0",
+            "decimal": "0.00",
+            "currency": "USD"
+        },
+        "shipping": {
+            "minor": "0",
+            "decimal": "0.00",
+            "currency": "USD"
+        },
+        "final": {
+            "minor": "0",
+            "decimal": "0.00",
+            "currency": "USD"
+        },
+        "tax_summary": []
+    },
+    "big": {
+        "subtotal": {
+            "minor": "276701161105643274210",
+            "decimal": "2767011611056432742.10",
+            "currency": "EUR"
+        },
+        "discount": {
+            "minor": "0",
+            "decimal": "0.00",
+            "currency": "EUR"
+        },
+        "after_discount": {
+            "minor": "276701161105643274210",
+            "decimal": "2767011611056432742.10",
+            "currency": "EUR"
+        },
+        "net": {
+            "minor": "230584300921369395175",
+            "decimal": "2305843009213693951.75",
+            "currency": "EUR"
+        },
+        "tax": {
+            "minor": "46116860184273879035",
+            "decimal": "461168601842738790.35",
+            "currency": "EUR"
+        },
+        "shipping": {
+            "minor": "0",
+            "decimal": "0.00",
+            "currency": "EUR"
+        },
+        "final": {
+            "minor": "276701161105643274210",
+            "decimal": "2767011611056432742.10",
+            "currency": "EUR"
+        },
+        "tax_summary": [
+            {
+                "rate": 2000,
+                "net": {
+                    "minor": "230584300921369395175",
+                    "decimal": "2305843009213693951.75",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "46116860184273879035",
+                    "decimal": "461168601842738790.35",
+                    "currency": "EUR"
+                },
+                "gross": {
+                    "minor": "276701161105643274210",
+                    "decimal": "2767011611056432742.10",
+                    "currency": "EUR"
+                }
+            }
+        ]
+    },
+    "rounding_halves": {
+        "subtotal": {
+            "minor": "45",
+            "decimal": "0.45",
+            "currency": "EUR"
+        },
+        "discount": {
+            "minor": "3",
+            "decimal": "0.03",
+            "currency": "EUR"
+        },
+        "after_discount": {
+            "minor": "42",
+            "decimal": "0.42",
+            "currency": "EUR"
+        },
+        "net": {
+            "minor": "33",
+            "decimal": "0.33",
+            "currency": "EUR"
+        },
+        "tax": {
+            "minor": "9",
+            "decimal": "0.09",
+            "currency": "EUR"
+        },
+        "shipping": {
+            "minor": "0",
+            "decimal": "0.00",
+            "currency": "EUR"
+        },
+        "final": {
+            "minor": "42",
+            "decimal": "0.42",
+            "currency": "EUR"
+        },
+        "tax_summary": [
+            {
+                "rate": 2500,
+                "net": {
+                    "minor": "33",
+                    "decimal": "0.33",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "9",
+                    "decimal": "0.09",
+                    "currency": "EUR"
+                },
+                "gross": {
+                    "minor": "42",
+                    "decimal": "0.42",
+                    "currency": "EUR"
+                }
+            }
+        ]
+    },
+    "config_classes": {
+        "subtotal": {
+            "minor": "3900",
+            "decimal": "39.00",
+            "currency": "EUR"
+        },
+        "discount": {
+            "minor": "0",
+            "decimal": "0.00",
+            "currency": "EUR"
+        },
+        "after_discount": {
+            "minor": "3900",
+            "decimal": "39.00",
+            "currency": "EUR"
+        },
+        "net": {
+            "minor": "3500",
+            "decimal": "35.00",
+            "currency": "EUR"
+        },
+        "tax": {
+            "minor": "400",
+            "decimal": "4.00",
+            "currency": "EUR"
+        },
+        "shipping": {
+            "minor": "0",
+            "decimal": "0.00",
+            "currency": "EUR"
+        },
+        "final": {
+            "minor": "3900",
+            "decimal": "39.00",
+            "currency": "EUR"
+        },
+        "tax_summary": [
+            {
+                "rate": 0,
+                "net": {
+                    "minor": "1000",
+                    "decimal": "10.00",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "0",
+                    "decimal": "0.00",
+                    "currency": "EUR"
+                },
+                "gross": {
+                    "minor": "1000",
+                    "decimal": "10.00",
+                    "currency": "EUR"
+                }
+            },
+            {
+                "rate": 1000,
+                "net": {
+                    "minor": "1000",
+                    "decimal": "10.00",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "100",
+                    "decimal": "1.00",
+                    "currency": "EUR"
+                },
+                "gross": {
+                    "minor": "1100",
+                    "decimal": "11.00",
+                    "currency": "EUR"
+                }
+            },
+            {
+                "rate": 2000,
+                "net": {
+                    "minor": "1500",
+                    "decimal": "15.00",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "300",
+                    "decimal": "3.00",
+                    "currency": "EUR"
+                },
+                "gross": {
+                    "minor": "1800",
+                    "decimal": "18.00",
+                    "currency": "EUR"
+                }
+            }
+        ]
+    },
+    "errors": {
+        "line_zero_quantity": "A quantity must be at least 1, got 0.",
+        "line_negative_quantity": "A quantity must be at least 1, got -3."
+    }
+}
