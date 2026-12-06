@@ -5,6 +5,11 @@ declare(strict_types=1);
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 use RoundlyConsulting\PackageToolkit\Exceptions\InvalidConfigurationException;
+use RoundlyConsulting\Shops\Actions\Orders\AddOrderItemAction;
+use RoundlyConsulting\Shops\Actions\Orders\ReserveStockAction;
+use RoundlyConsulting\Shops\Inventory\StockAdjustment;
+use RoundlyConsulting\Shops\Orders\Order;
+use RoundlyConsulting\Shops\Products\ProductVariant;
 use RoundlyConsulting\Testing\Database\DriverMatrix;
 
 /**
@@ -48,6 +53,15 @@ function rebuildShopsMorphTables(): void
     (require __DIR__.'/../../database/migrations/0012_create_orders_table.php')->up();
 }
 
+/** The full chain of the morph tables and their children, so an order can be placed. */
+function rebuildShopsOrderTables(): void
+{
+    rebuildShopsMorphTables();
+    foreach (['0011_create_cart_items_table', '0013_create_order_items_table', '0015_add_charge_to_orders_table'] as $migration) {
+        (require __DIR__.'/../../database/migrations/'.$migration.'.php')->up();
+    }
+}
+
 it('emits byte-identical morph columns on the bigint default', function (): void {
     // All three shop morphs are optional (nullable).
     Schema::dropIfExists('kt_ref');
@@ -69,19 +83,21 @@ it('emits byte-identical morph columns on the bigint default', function (): void
     Schema::dropIfExists('kt_ref');
 });
 
-it('renders each configured key type as a distinct real column type', function (string $keyType, string $expected): void {
+it('renders each configured key type as a distinct real column type', function (string $keyType, string $expected, string $reference): void {
     config()->set('shops.key_type', $keyType);
 
     rebuildShopsMorphTables();
 
     expect(morphKtColumn('orders', 'customer_id')['type'])->toBe($expected)
         ->and(morphKtColumn('carts', 'owner_id')['type'])->toBe($expected)
-        ->and(morphKtColumn('stock_adjustments', 'reference_id')['type'])->toBe($expected)
+        ->and(morphKtColumn('stock_adjustments', 'reference_id')['type'])->toBe($reference)
         ->and(morphKtColumn('orders', 'customer_type')['type'])->toBe('character varying(255)');
 })->with([
-    'bigint' => ['bigint', 'bigint'],
-    'uuid' => ['uuid', 'uuid'],
-    'ulid' => ['ulid', 'character(26)'],
+    // A stock reference names a host model or the shop's own (integer-keyed) order, so on a
+    // uuid/ulid host it is a string column that holds both.
+    'bigint' => ['bigint', 'bigint', 'bigint'],
+    'uuid' => ['uuid', 'uuid', 'character varying(255)'],
+    'ulid' => ['ulid', 'character(26)', 'character varying(255)'],
 ])->skip($pgsqlOnly, 'needs the postgres catalog to tell the key types apart — sqlite affinity hides it');
 
 it('refuses to migrate on an unrecognized key type instead of falling back to bigint', function (): void {
@@ -93,3 +109,18 @@ it('refuses to migrate on an unrecognized key type instead of falling back to bi
         rebuildShopsMorphTables();
     })->toThrow(InvalidConfigurationException::class, 'Configuration value [shops.key_type] must be one of [bigint, uuid, ulid] (case-insensitive), [nonsense] given.');
 });
+
+it('reserves an order\'s stock on a uuid or ulid host, the reference naming the shop\'s own order', function (string $keyType): void {
+    config()->set('shops.key_type', $keyType);
+    config()->set('shops.pricing.default_currency', 'EUR');
+    rebuildShopsOrderTables();
+
+    $variant = ProductVariant::factory()->withEurPrice('1000')->create(['stock' => 10, 'reserved' => 0]);
+    $order = Order::factory()->create();
+    app(AddOrderItemAction::class)->execute($order, $variant, 3);
+
+    app(ReserveStockAction::class)->execute($order);
+
+    expect($variant->refresh()->reserved)->toBe(3)
+        ->and(StockAdjustment::query()->sole()->reference->is($order))->toBeTrue();
+})->with(['uuid', 'ulid'])->skip($pgsqlOnly, 'sqlite affinity stores any key in any column');

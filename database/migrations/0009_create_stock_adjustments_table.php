@@ -18,7 +18,15 @@ return new class extends Migration
             $table->foreignId('product_variant_id')->constrained('product_variants')->cascadeOnDelete();
             $table->integer('quantity');
             $table->string('reason');
-            $table->morphKey('reference', $keyType, nullable: true);
+            // A reference names a host model (`shops.key_type`) or the shop's own integer-keyed
+            // order (reserve / release). On a uuid/ulid host only a string column holds both.
+            if ($keyType === KeyType::BigInt) {
+                $table->morphKey('reference', $keyType, nullable: true);
+            } else {
+                $table->string('reference_type')->nullable();
+                $table->string('reference_id')->nullable();
+                $table->index(['reference_type', 'reference_id']);
+            }
             $table->string('note')->nullable();
             $table->timestamps();
             $table->softDeletes();

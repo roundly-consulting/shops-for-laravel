@@ -8,6 +8,7 @@ All notable changes to `shops-for-laravel` are documented in this file. The form
 
 ### Fixed
 
+- PostgreSQL with `shops.key_type` `uuid`: reserving or releasing an order's stock no longer fails. `stock_adjustments.reference` names a host model or the shop's own integer-keyed order, so on a uuid/ulid host it is a string morph that holds both (new installs; an existing uuid install changes `reference_id` to a string column).
 - MySQL: concurrent checkouts no longer fail with a duplicate order number. The number generator also reads the committed orders beside the checkout's transaction, whose REPEATABLE READ snapshot hid them from the retry.
 - Checkout, cancel and fulfilment lock their variants in key order before any line references them, so two orders with the same variants in opposite order no longer deadlock.
 - A charge is recorded on the order (`charged_at`, `payment_reference`, new migration) before it moves to Paid. When that move fails, the record commits and a retried charge settles the order without charging the gateway again.
