@@ -45,7 +45,7 @@ it('never auto-loads its migrations', function (): void {
 });
 
 it('publishes every migration timestamped under the shops-migrations tag', function (): void {
-    expect(ShopsServiceProvider::class)->toPublishMigrationsTimestamped('shops-migrations', 15);
+    expect(ShopsServiceProvider::class)->toPublishMigrationsTimestamped('shops-migrations', 16);
 });
 
 /**

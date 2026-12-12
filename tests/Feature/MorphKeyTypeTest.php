@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use RoundlyConsulting\PackageToolkit\Enums\KeyType;
 use RoundlyConsulting\PackageToolkit\Exceptions\InvalidConfigurationException;
 use RoundlyConsulting\Shops\Actions\Orders\AddOrderItemAction;
 use RoundlyConsulting\Shops\Actions\Orders\ReserveStockAction;
@@ -124,3 +125,68 @@ it('reserves an order\'s stock on a uuid or ulid host, the reference naming the 
     expect($variant->refresh()->reserved)->toBe(3)
         ->and(StockAdjustment::query()->sole()->reference->is($order))->toBeTrue();
 })->with(['uuid', 'ulid'])->skip($pgsqlOnly, 'sqlite affinity stores any key in any column');
+
+/**
+ * `stock_adjustments` as 2.0.0 created it: `reference_id` typed by `shops.key_type`, so a
+ * uuid/ulid install cannot store a reference to the shop's own integer-keyed order.
+ */
+function createShopsStockAdjustmentsAsReleased(): void
+{
+    Schema::dropIfExists('stock_adjustments');
+    Schema::create('stock_adjustments', function (Blueprint $table): void {
+        $table->id();
+        $table->foreignId('product_variant_id')->constrained('product_variants')->cascadeOnDelete();
+        $table->integer('quantity');
+        $table->string('reason');
+        $table->morphKey('reference', KeyType::fromConfig('shops.key_type'), nullable: true);
+        $table->string('note')->nullable();
+        $table->timestamps();
+        $table->softDeletes();
+    });
+}
+
+function repairShopsStockReference(): void
+{
+    (require __DIR__.'/../../database/migrations/0016_change_stock_adjustments_reference_to_string.php')->up();
+}
+
+it('repairs an existing uuid or ulid install so its order stock references fit', function (string $keyType, string $released): void {
+    config()->set('shops.key_type', $keyType);
+    config()->set('shops.pricing.default_currency', 'EUR');
+    rebuildShopsOrderTables();
+    createShopsStockAdjustmentsAsReleased();
+    expect(morphKtColumn('stock_adjustments', 'reference_id')['type'])->toBe($released);
+
+    repairShopsStockReference();
+
+    expect(morphKtColumn('stock_adjustments', 'reference_id'))
+        ->toMatchArray(['type' => 'character varying(255)', 'nullable' => true])
+        ->and(collect(Schema::getIndexes('stock_adjustments'))->pluck('columns')->all())
+        ->toContain(['reference_type', 'reference_id']);
+
+    $variant = ProductVariant::factory()->withEurPrice('1000')->create(['stock' => 10, 'reserved' => 0]);
+    $order = Order::factory()->create();
+    app(AddOrderItemAction::class)->execute($order, $variant, 3);
+    app(ReserveStockAction::class)->execute($order);
+
+    expect($variant->refresh()->reserved)->toBe(3)
+        ->and(StockAdjustment::query()->sole()->reference->is($order))->toBeTrue();
+})->with([
+    'uuid' => ['uuid', 'uuid'],
+    'ulid' => ['ulid', 'character(26)'],
+])->skip($pgsqlOnly, 'needs the postgres catalog to see the released column type');
+
+it('leaves bigint and already-string stock references alone', function (string $keyType, string $type): void {
+    config()->set('shops.key_type', $keyType);
+    rebuildShopsMorphTables();
+
+    repairShopsStockReference();
+    repairShopsStockReference();
+
+    expect(morphKtColumn('stock_adjustments', 'reference_id'))
+        ->toMatchArray(['type' => $type, 'nullable' => true]);
+})->with([
+    'bigint' => ['bigint', 'bigint'],
+    'uuid' => ['uuid', 'character varying(255)'],
+    'ulid' => ['ulid', 'character varying(255)'],
+])->skip($pgsqlOnly, 'needs the postgres catalog to tell the column types apart');
