@@ -6,6 +6,8 @@ All notable changes to `shops-for-laravel` are documented in this file. The form
 
 ## Unreleased
 
+## 2.1.0 - 2026-12-16
+
 ### Fixed
 
 - PostgreSQL with `shops.key_type` `uuid`: reserving or releasing an order's stock no longer fails. `stock_adjustments.reference` names a host model or the shop's own integer-keyed order, so on a uuid/ulid host it is a string morph that holds both (new installs). An existing uuid/ulid install publishes the new `0016_change_stock_adjustments_reference_to_string` migration and migrates: it changes `reference_id` to a string column, keeping its rows.
