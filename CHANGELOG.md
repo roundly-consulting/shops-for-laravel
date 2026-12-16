@@ -16,6 +16,7 @@ All notable changes to `shops-for-laravel` are documented in this file. The form
 - The refund's store credit is granted in the refund's own transaction, so a failing `OrderStatusChanged` listener can no longer skip it.
 - `StoreCreditTender::apply()` refuses an order that is not New or InProgress.
 - Stock adjustments must fit the 32-bit stock columns, and so must the stock they leave.
+- A refund returns the store credit applied to the order to the buyer, also when `shops.payment.refund_to_store_credit` is off. With it on, the refund grants only the rest of the total (the gateway's share) on top, so the buyer gets the total back once. Refunded is terminal and read under the order's row lock, so a retried refund returns nothing twice.
 
 ## 2.0.0 - 2026-11-07
 

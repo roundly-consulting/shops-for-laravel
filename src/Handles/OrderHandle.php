@@ -46,7 +46,8 @@ final readonly class OrderHandle
     }
 
     /**
-     * Mark the order refunded (and, when configured, grant its total back as store credit).
+     * Mark the order refunded: store credit applied to it goes back to the buyer, and when
+     * configured the rest of its total is granted as store credit too.
      *
      * @throws IllegalStatusTransitionException
      */

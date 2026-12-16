@@ -26,8 +26,8 @@ use RoundlyConsulting\Shops\Support\ShopsConfig;
  * Wrapped in a transaction; guards against double application — also from a stale copy of
  * the order, by re-reading `store_credit_applied` under the order's row lock.
  *
- * {@see self::restore()} hands applied credit back — canceling an order runs it, so credit an
- * order never got to keep is never lost.
+ * {@see self::restore()} hands applied credit back — canceling or refunding an order runs it, so
+ * credit an order never got to keep is never lost.
  */
 final class StoreCreditTender
 {
@@ -92,8 +92,8 @@ final class StoreCreditTender
      * Return the store credit applied to an order to the buyer's bucket and clear
      * `store_credit_applied`. The applied amount is read under the order's row lock, so a stale
      * copy of the order returns exactly what is stored — and a second call returns nothing.
-     * Canceling an order runs this. A buyer that is no longer creditable keeps the amount on the
-     * order (logged) for a manual fix.
+     * Canceling or refunding an order runs this. A buyer that is no longer creditable keeps the
+     * amount on the order (logged) for a manual fix.
      *
      * @return Money|null The amount returned, or null when there was none to return.
      */

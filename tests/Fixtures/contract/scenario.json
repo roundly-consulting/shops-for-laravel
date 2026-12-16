@@ -1155,11 +1155,7 @@
                 "decimal": "4.90",
                 "currency": "EUR"
             },
-            "store_credit_applied": {
-                "minor": "1000",
-                "decimal": "10.00",
-                "currency": "EUR"
-            },
+            "store_credit_applied": null,
             "billing_address": {
                 "name": "Ada Lovelace",
                 "street": "1 Hauptstraße",
@@ -1306,8 +1302,8 @@
                 ]
             },
             "gateway_amount": {
-                "minor": "7406",
-                "decimal": "74.06",
+                "minor": "8406",
+                "decimal": "84.06",
                 "currency": "EUR"
             }
         },
@@ -1899,6 +1895,128 @@
         },
         "credit_balance": 8906
     },
+    "credit_order_refunded": {
+        "charged": {
+            "minor": "250",
+            "decimal": "2.50",
+            "currency": "EUR"
+        },
+        "paid_balance": 9006,
+        "order": {
+            "number": "26000004",
+            "status": "Refunded",
+            "currency": "EUR",
+            "price_type": "gross",
+            "customer_type": "customer",
+            "coupon_code": null,
+            "discount": null,
+            "free_shipping": false,
+            "shipping_cost": {
+                "minor": "250",
+                "decimal": "2.50",
+                "currency": "EUR"
+            },
+            "store_credit_applied": null,
+            "billing_address": null,
+            "shipping_address": {
+                "name": "Grace Hopper",
+                "street": "7 Rue de la Paix",
+                "city": "Paris",
+                "postal_code": "75002",
+                "country_iso": "FR",
+                "company": null,
+                "phone": null,
+                "email": "grace@example.test"
+            },
+            "note": null,
+            "in_progress_at": "2026-03-15 12:00:00",
+            "paid_at": "2026-03-15 12:00:00",
+            "fulfilled_at": null,
+            "canceled_at": null,
+            "refunded_at": "2026-03-15 12:00:00",
+            "items": [
+                {
+                    "name": "Sticker",
+                    "sku": "STICKER",
+                    "quantity": 2,
+                    "price": {
+                        "minor": "150",
+                        "decimal": "1.50",
+                        "currency": "EUR"
+                    },
+                    "tax_class": "standard",
+                    "tax_rate": 2000,
+                    "tax_label": "Standard VAT",
+                    "in_order_shop": true
+                }
+            ],
+            "price": {
+                "subtotal": {
+                    "minor": "300",
+                    "decimal": "3.00",
+                    "currency": "EUR"
+                },
+                "discount": {
+                    "minor": "0",
+                    "decimal": "0.00",
+                    "currency": "EUR"
+                },
+                "after_discount": {
+                    "minor": "300",
+                    "decimal": "3.00",
+                    "currency": "EUR"
+                },
+                "net": {
+                    "minor": "250",
+                    "decimal": "2.50",
+                    "currency": "EUR"
+                },
+                "tax": {
+                    "minor": "50",
+                    "decimal": "0.50",
+                    "currency": "EUR"
+                },
+                "shipping": {
+                    "minor": "250",
+                    "decimal": "2.50",
+                    "currency": "EUR"
+                },
+                "final": {
+                    "minor": "550",
+                    "decimal": "5.50",
+                    "currency": "EUR"
+                },
+                "tax_summary": [
+                    {
+                        "rate": 2000,
+                        "net": {
+                            "minor": "250",
+                            "decimal": "2.50",
+                            "currency": "EUR"
+                        },
+                        "tax": {
+                            "minor": "50",
+                            "decimal": "0.50",
+                            "currency": "EUR"
+                        },
+                        "gross": {
+                            "minor": "300",
+                            "decimal": "3.00",
+                            "currency": "EUR"
+                        }
+                    }
+                ]
+            },
+            "gateway_amount": {
+                "minor": "550",
+                "decimal": "5.50",
+                "currency": "EUR"
+            }
+        },
+        "credit_balance": 9306,
+        "retry": "Cannot transition an order from [Refunded] to [Refunded].",
+        "retried_balance": 9306
+    },
     "inventory": {
         "stock": {
             "OAK-CHAIR-2-DEFAULT": {
@@ -2020,6 +2138,20 @@
             {
                 "sku": "STICKER",
                 "quantity": -3,
+                "reason": "Released",
+                "reference_type": "order",
+                "note": null
+            },
+            {
+                "sku": "STICKER",
+                "quantity": 2,
+                "reason": "Reserved",
+                "reference_type": "order",
+                "note": null
+            },
+            {
+                "sku": "STICKER",
+                "quantity": -2,
                 "reason": "Released",
                 "reference_type": "order",
                 "note": null
@@ -2249,6 +2381,53 @@
         },
         {
             "event": "StockAdjusted",
+            "sku": "STICKER",
+            "quantity": 2,
+            "reason": "Reserved"
+        },
+        {
+            "event": "OrderPlaced",
+            "number": "26000004",
+            "final": {
+                "minor": "550",
+                "decimal": "5.50",
+                "currency": "EUR"
+            }
+        },
+        {
+            "event": "OrderStatusChanged",
+            "number": "26000004",
+            "from": "New",
+            "to": "InProgress"
+        },
+        {
+            "event": "OrderStatusChanged",
+            "number": "26000004",
+            "from": "InProgress",
+            "to": "Paid"
+        },
+        {
+            "event": "OrderPaid",
+            "number": "26000004"
+        },
+        {
+            "event": "StockAdjusted",
+            "sku": "STICKER",
+            "quantity": -2,
+            "reason": "Released"
+        },
+        {
+            "event": "OrderStatusChanged",
+            "number": "26000004",
+            "from": "Paid",
+            "to": "Refunded"
+        },
+        {
+            "event": "OrderRefunded",
+            "number": "26000004"
+        },
+        {
+            "event": "StockAdjusted",
             "sku": "TS-S",
             "quantity": 5,
             "reason": "Received"
@@ -2274,6 +2453,7 @@
     "numbers": [
         "26000001",
         "26000002",
-        "26000003"
+        "26000003",
+        "26000004"
     ]
 }

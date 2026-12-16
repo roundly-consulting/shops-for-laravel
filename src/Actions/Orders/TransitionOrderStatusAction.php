@@ -22,8 +22,9 @@ use Throwable;
  * transition map, stamping the matching timestamp column, persisting the
  * change, and firing the generic and status-specific events. The current status is
  * read under the order's row lock, so two requests can never both make the same move.
- * Canceling also returns any store credit applied to the order to the buyer; refunding grants
- * the store credit (`shops.payment.refund_to_store_credit`) in the same transaction. A move that
+ * Canceling or refunding returns any store credit applied to the order to the buyer — on every
+ * refund, whatever `shops.payment.refund_to_store_credit` says; with it on, a refund also grants
+ * the gateway's share as store credit, in the same transaction. A move that
  * fails (an illegal transition, or a fulfilment that cannot sell its stock) changes nothing — in
  * the database or on the in-memory order. The events fire once the move commits; a failing
  * listener is reported, never thrown (the move happened), and the events after it still fire.
@@ -88,9 +89,12 @@ final class TransitionOrderStatusAction
             }
 
             if ($to === Status::Refunded) {
-                // The refund's store credit is the package's own write: it commits with the
+                // Store credit applied to the order is the buyer's money: it goes back on every
+                // refund. Refunded is terminal and read under the row lock, so a retried refund
+                // returns nothing twice. Both writes are the package's own: they commit with the
                 // refund or not at all, so a failure leaves the order refundable again.
-                $this->refundCredit->grant($order);
+                $returned = $this->storeCredit->restore($order);
+                $this->refundCredit->grant($order, $returned);
             }
 
             return $from;

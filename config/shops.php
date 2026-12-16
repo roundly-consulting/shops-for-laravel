@@ -243,11 +243,13 @@ return [
         | When "allow_store_credit" is on, ChargeOrderAction applies the buyer's
         | available store credit (from roundly-consulting/credits-for-laravel)
         | before charging the gateway, allowing full or partial payment with
-        | credit; a declined charge keeps none of it, and canceling an order
-        | returns the credit applied to it. The buyer model must implement
+        | credit; a declined charge keeps none of it, and canceling or refunding
+        | an order returns the credit applied to it (on every refund, whatever
+        | "refund_to_store_credit" says). The buyer model must implement
         | Creditable (credits' HasCredits trait). "store_credit_bucket" is the
-        | credits bucket used. "refund_to_store_credit" grants a refunded order's
-        | total back to the buyer as store credit instead of a gateway refund.
+        | credits bucket used. "refund_to_store_credit" also grants the rest of a
+        | refunded order's total (the gateway's share) back to the buyer as store
+        | credit instead of a gateway refund.
         |
         */
 

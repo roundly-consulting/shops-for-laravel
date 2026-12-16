@@ -560,6 +560,28 @@ it('matches the scenario contract fixture', function (): void {
         'credit_balance' => $ada->creditsBalance(bucket: 'store_credit'),
     ];
 
+    // Store credit applied to an order goes back on every refund, store-credit refunds off too.
+    config()->set('shops.payment.refund_to_store_credit', false);
+    $ada->modifyCredits(400, bucket: 'store_credit');
+    $fourth = Cart::create(['shop_id' => $main->id, 'currency' => 'EUR']);
+    $fourth->owner()->associate($ada)->save();
+    Shops::cart($fourth)->add($sticker, 2);
+    $refundable = Shops::cart($fourth)->checkout(new PlaceOrderData(shipping: $address, shippingCost: Money::ofMinor(250, 'EUR')));
+    app(StoreCreditTender::class)->apply($refundable->fresh(), $ada, Money::ofMinor(300, 'EUR'));
+    $charged = Shops::order($refundable->fresh())->charge();
+    $out['credit_order_refunded'] = [
+        'charged' => shopsContractMoney($charged->amount),
+        'paid_balance' => $ada->creditsBalance(bucket: 'store_credit'),
+    ];
+    $refundable->fresh()->refund();
+    $out['credit_order_refunded'] += [
+        'order' => shopsContractOrder($refundable),
+        'credit_balance' => $ada->creditsBalance(bucket: 'store_credit'),
+        'retry' => shopsContractError(static fn () => $refundable->fresh()->refund()),
+        'retried_balance' => $ada->creditsBalance(bucket: 'store_credit'),
+    ];
+    config()->set('shops.payment.refund_to_store_credit', true);
+
     // Inventory: deliveries, returns, corrections and the ledger.
     Shops::inventory($small->fresh())->receive(5, note: 'PO-1');
     Shops::inventory($medium->fresh())->returned(1, $first, 'RMA-1');

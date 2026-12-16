@@ -6,6 +6,7 @@ namespace RoundlyConsulting\Shops\Payments\Listeners;
 
 use Illuminate\Support\Facades\Log;
 use RoundlyConsulting\Credits\Interfaces\Creditable;
+use RoundlyConsulting\Money\Money;
 use RoundlyConsulting\PackageToolkit\Support\Config;
 use RoundlyConsulting\Shops\Orders\Events\OrderRefunded;
 use RoundlyConsulting\Shops\Orders\Order;
@@ -14,7 +15,10 @@ use RoundlyConsulting\Shops\Support\ShopsConfig;
 /**
  * When store-credit refunds are enabled (`shops.payment.refund_to_store_credit`),
  * grants the refunded order's total back to the buyer's store-credit bucket
- * instead of (or in addition to) a gateway refund. No-op when the order has no
+ * instead of (or in addition to) a gateway refund. The refund transition has already returned
+ * the store credit applied to the order (on every refund, the setting on or off) and passes
+ * that amount as `$returned`: only the rest of the total is granted, so the buyer gets the
+ * total back once, never the credit share twice. No-op when the order has no
  * creditable customer. A bucket that is not denominated in the order's currency is
  * skipped with a warning rather than thrown: the refund goes through without it.
  *
@@ -30,7 +34,10 @@ final class GrantStoreCreditOnRefund
         $this->grant($event->order);
     }
 
-    public function grant(Order $order): void
+    /**
+     * @param  Money|null  $returned  store credit already returned from the order; granted less.
+     */
+    public function grant(Order $order, ?Money $returned = null): void
     {
         if (! Config::boolean('shops.payment.refund_to_store_credit')) {
             return;
@@ -43,6 +50,10 @@ final class GrantStoreCreditOnRefund
         }
 
         $final = $order->price->getFinalPrice();
+
+        if ($returned instanceof Money && $returned->currency()->equals($final->currency())) {
+            $final = $final->subtract($returned);
+        }
 
         if (! $final->isPositive()) {
             return;
