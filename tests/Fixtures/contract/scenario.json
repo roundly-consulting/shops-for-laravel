@@ -2013,9 +2013,9 @@
                 "currency": "EUR"
             }
         },
-        "credit_balance": 9306,
+        "credit_balance": 9556,
         "retry": "Cannot transition an order from [Refunded] to [Refunded].",
-        "retried_balance": 9306
+        "retried_balance": 9556
     },
     "inventory": {
         "stock": {

@@ -560,8 +560,8 @@ it('matches the scenario contract fixture', function (): void {
         'credit_balance' => $ada->creditsBalance(bucket: 'store_credit'),
     ];
 
-    // Store credit applied to an order goes back on every refund, store-credit refunds off too.
-    config()->set('shops.payment.refund_to_store_credit', false);
+    // A refund returns the store credit applied to the order and grants only the gateway's share
+    // on top (store-credit refunds on), so the buyer gets the total back once; a retry returns none.
     $ada->modifyCredits(400, bucket: 'store_credit');
     $fourth = Cart::create(['shop_id' => $main->id, 'currency' => 'EUR']);
     $fourth->owner()->associate($ada)->save();
@@ -580,7 +580,6 @@ it('matches the scenario contract fixture', function (): void {
         'retry' => shopsContractError(static fn () => $refundable->fresh()->refund()),
         'retried_balance' => $ada->creditsBalance(bucket: 'store_credit'),
     ];
-    config()->set('shops.payment.refund_to_store_credit', true);
 
     // Inventory: deliveries, returns, corrections and the ledger.
     Shops::inventory($small->fresh())->receive(5, note: 'PO-1');
